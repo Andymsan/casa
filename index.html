@@ -485,6 +485,37 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
 @media(max-width:420px){.bt-largo{display:none}}
 .bt-cargar{margin:-8px 0 26px;font-size:14.6px;color:var(--suave)}
 .bt-cargar .err{display:block;margin-top:4px}
+
+/* Lo que le pedí: solo existe para Andrea */
+.pd-lista{max-width:900px}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 22px;align-items:center;padding:22px 0;border-bottom:1px dashed var(--linea)}
+.pd h4{font-size:19px;font-weight:500;color:var(--tinta);display:flex;gap:8px;align-items:baseline}
+.pd h4 .x{font-size:18px}
+.pd:hover .x,.pd:focus-within .x{opacity:1}
+.pd .puntos{display:flex;gap:6px;margin-top:8px}
+.pd .puntos i{width:12px;height:12px;border-radius:50%;border:1px solid var(--linea)}
+.pd .puntos i.si{background:var(--andrea);border-color:var(--andrea)}
+.pd .puntos i.medias{background:var(--mango);border-color:var(--mango)}
+.pd .puntos i.no{background:var(--papaya);border-color:var(--papaya)}
+.pd .pct{text-align:right;font-size:13.5px;color:var(--suave);line-height:1.3}
+.pd .pct b{display:block;font-family:var(--mono);font-weight:400;font-size:24px;color:var(--tinta)}
+.pd .hoy{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.pd .hoy .bts{display:flex;gap:6px}
+.pd .hoy .pill{font-size:14px;padding:5px 13px}
+.pd .hoy .pill.on[data-e="si"]{background:var(--andrea);border-color:var(--andrea);color:var(--hoja)}
+.pd .hoy .pill.on[data-e="medias"]{background:var(--mango);border-color:var(--mango);color:var(--tinta)}
+.pd .hoy .pill.on[data-e="no"]{background:var(--papaya);border-color:var(--papaya);color:var(--hoja)}
+.pd .hoy input{font-size:14px;padding:5px 12px;border-radius:99px;width:220px}
+@media(max-width:700px){.pd{grid-template-columns:minmax(0,1fr) auto}.pd .hoy{grid-column:1/-1;align-items:stretch}.pd .hoy input{width:100%}}
+.pd-ley{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--tinta2);margin:-14px 0 18px}
+.pd-ley i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.pd-bien{margin-top:64px;padding-top:44px;border-top:1px solid var(--linea)}
+.pd-bien h3{font-size:clamp(30px,3.2vw,40px);font-style:italic;font-weight:400;margin-bottom:6px}
+.pd-bien>p{color:var(--tinta2);margin-bottom:24px}
+.pd-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px dashed var(--linea)}
+.pd-b small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.pd-b p{white-space:pre-wrap}
+.pd-b:hover .x,.pd-b:focus-within .x{opacity:1}
 </style>
 </head>
 <body>
@@ -1089,7 +1120,7 @@ async function start(quien,u){
   await llaveGuardada();
   if(!LLAVE)await pedirFrase();
   $("#gate").classList.add("hide");$("#app").classList.remove("hide");
-  listen();listenBit();
+  listen();listenBit();prepPedi(u);
   if(!S.booted){S.booted=true;bootUI()}
 }
 
@@ -2140,6 +2171,91 @@ function bitEvents(){
     if(g&&val!==(g.v[t.dataset.campo]||"")&&(val||t.dataset.campo==="nota"))editarGasto(g.id,{[t.dataset.campo]:val});
     setTimeout(()=>{if(!document.activeElement.closest("#btEventos"))renderCuentas()},0)});
   pintarBitSeg();renderMomentos();renderCuentas();
+}
+
+/* ---------- Lo que le pedí (solo Andrea) ----------
+   No vive en casa/...: se guarda en mente/{uid de Andrea}, donde la regla de Firebase de Mi mente
+   solo deja leer y escribir a la dueña de la cuenta. Para Rafa la pestaña y el panel no existen.
+   También va cifrado. Las peticiones de arranque no están aquí: se cargan desde lo-que-pedi.json. */
+const ESTADOS_P={si:["Sí","--andrea"],medias:["A medias","--mango"],no:["No","--papaya"]};
+Object.assign(S,{pedi:[],pediBien:[]});
+/* al cambiar de cuenta se borra de la página; prepPedi lo vuelve a armar solo si entra Andrea */
+function quitarPedi(){const t=$('#tabs [data-p="pedi"]'),p=$("#p-pedi");t&&t.remove();p&&p.remove();S.pedi=[];S.pediBien=[];S.pediRaw=[];S.bienRaw=[]}
+auth.onAuthStateChanged(quitarPedi);
+function prepPedi(u){
+  if(S.quien!=="andrea")return quitarPedi();
+  if(!$('#tabs [data-p="pedi"]')){
+    $('#tabs [data-p="bitacora"]').insertAdjacentHTML("afterend",`<button class="tab" aria-label="Lo que le pedí" title="Lo que le pedí" data-p="pedi"><svg class="svgi"><use href="#i-hoja"/></svg><span class="tx">Lo que le pedí</span></button>`);
+    $("#p-calendario").insertAdjacentHTML("beforebegin",`<section class="panel" id="p-pedi">
+      <div class="cab"><div><h2>Lo que le pedí</h2><p>Solo tú ves esto. Rafa no tiene esta pestaña y su cuenta no puede leer estos datos.</p></div></div>
+      <div class="pd-ley"><span><i style="background:var(--andrea)"></i>Sí</span><span><i style="background:var(--mango)"></i>A medias</span><span><i style="background:var(--papaya)"></i>No</span><span>Últimos 8 registros; el % es de las últimas 4 semanas.</span></div>
+      <div class="err" id="pdErr"></div>
+      <div class="pd-lista" id="pdLista"></div>
+      <div class="bt-cargar hide" id="pdCargarBox" style="margin-top:18px"><button class="lnk" id="pdCargar">Cargar mis peticiones desde un archivo</button><input type="file" id="pdArchivo" accept=".json,application/json" hidden></div>
+      <div class="agregar" style="margin-top:26px"><input type="text" id="pdTexto" placeholder="Otra cosa que le pedí"><button class="btn" id="pdAdd">Agregar</button></div>
+      <div class="pd-bien">
+        <h3>Lo que hizo sin que se lo pidiera</h3>
+        <p>Para acordarte también de lo bueno, no solo de lo que falta.</p>
+        <div class="bt-dos"><div class="hoja escribir"><input type="date" id="pbFecha" aria-label="Fecha"><textarea id="pbTexto" rows="3" placeholder="Qué hizo"></textarea><button class="btn" id="pbAdd">Guardar</button></div><div id="pbLista"></div></div>
+      </div>
+    </section>`);
+    pediEvents();
+  }
+  const base=fdb.collection("mente").doc(u.uid),err=e=>{$("#pdErr").textContent=e.code==="permission-denied"?"Firebase no deja guardar aquí todavía: falta la regla de Mi mente (mente/{uid}).":"Sin conexión: "+e.message};
+  S.refP={pedi:base.collection("loQueLePedi"),bien:base.collection("loQueHizo")};
+  S.unsub.push(S.refP.pedi.onSnapshot({includeMetadataChanges:true},s=>{S.pediRaw=s.docs.map(d=>({id:d.id,...d.data()}));
+    $("#pdCargarBox").classList.toggle("hide",!!s.docs.length||!!(s.metadata&&s.metadata.fromCache));renderPedi()},err));
+  S.unsub.push(S.refP.bien.onSnapshot({},s=>{S.bienRaw=s.docs.map(d=>({id:d.id,...d.data()}));renderBien()},err));
+}
+const haceDias=n=>{const d=new Date();d.setDate(d.getDate()-n);const z=x=>String(x).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+let pediV=0;
+async function renderPedi(){
+  if(!LLAVE||!$("#pdLista"))return;const v=++pediV;
+  const ps=(await Promise.all((S.pediRaw||[]).map(async p=>({id:p.id,creado:p.creado||0,v:await descifrar(p)})))).filter(p=>p.v);
+  if(v!==pediV)return;ps.sort((a,b)=>a.creado-b.creado);S.pedi=ps;
+  const hoy=hoyISO(),desde=haceDias(28);
+  const foco=document.activeElement;if(foco&&foco.closest&&foco.closest("#pdLista"))return;
+  $("#pdLista").innerHTML=ps.map(p=>{const rs=[...(p.v.registros||[])].sort((a,b)=>a.fecha.localeCompare(b.fecha));
+    const ult=rs.slice(-8),pts=Array(8-ult.length).fill("").concat(ult.map(r=>r.estado));
+    const rec=rs.filter(r=>r.fecha>=desde),pct=rec.length?Math.round(rec.filter(r=>r.estado==="si").length/rec.length*100)+"%":"—";
+    const h=rs.find(r=>r.fecha===hoy);
+    return `<div class="pd" data-id="${p.id}"><div><h4>${esc(p.v.texto)}<button class="x" aria-label="Borrar">×</button></h4>
+      <div class="puntos">${pts.map((e,i)=>`<i class="${e}" title="${e&&ult[i-(8-ult.length)]?esc(ult[i-(8-ult.length)].fecha+" · "+ESTADOS_P[e][0]+(ult[i-(8-ult.length)].nota?" · "+ult[i-(8-ult.length)].nota:"")):""}"></i>`).join("")}</div></div>
+      <div class="pct"><b>${pct}</b>sí, 4 semanas</div>
+      <div class="hoy"><div class="bts">${Object.entries(ESTADOS_P).map(([k,[n]])=>`<button class="pill${h&&h.estado===k?" on":""}" data-e="${k}">${n}</button>`).join("")}</div>
+      <input type="text" data-nota placeholder="Nota de hoy (opcional)" value="${h?esc(h.nota||""):""}"></div></div>`}).join("")||`<div class="vacio">Todavía no hay peticiones.</div>`;
+}
+let bienV=0;
+async function renderBien(){
+  if(!LLAVE||!$("#pbLista"))return;const v=++bienV;
+  const bs=(await Promise.all((S.bienRaw||[]).map(async b=>({id:b.id,creado:b.creado||0,v:await descifrar(b)})))).filter(b=>b.v);
+  if(v!==bienV)return;bs.sort((a,b)=>b.v.fecha.localeCompare(a.v.fecha)||b.creado-a.creado);S.pediBien=bs;
+  $("#pbLista").innerHTML=bs.map(b=>`<div class="pd-b" data-id="${b.id}"><div><small>${esc(diaLargo(new Date(b.v.fecha+"T12:00")))}</small><p>${esc(b.v.texto)}</p></div><button class="x" aria-label="Borrar">×</button></div>`).join("")||`<div class="vacio">Lo primero bonito que haga sin pedírselo, va aquí.</div>`;
+}
+async function guardarPedi(p){if(LLAVE)S.refP.pedi.doc(p.id).set({creado:p.creado,...await cifrar(p.v)})}
+function pediEvents(){
+  const nueva=async texto=>{if(!texto||!LLAVE)return;S.refP.pedi.doc().set({creado:Date.now(),...await cifrar({texto,registros:[]})})};
+  $("#pdAdd").onclick=()=>{const t=$("#pdTexto").value.trim();$("#pdTexto").value="";nueva(t)};
+  $("#pdTexto").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pdAdd").click()});
+  const L=$("#pdLista"),reg=async(row,cambio)=>{const p=S.pedi.find(x=>x.id===row.dataset.id);if(!p)return;const hoy=hoyISO();
+    const rs=[...(p.v.registros||[])],i=rs.findIndex(r=>r.fecha===hoy),r={fecha:hoy,estado:null,nota:"",...(i>=0?rs[i]:{}),...cambio};
+    if(!r.estado)return;if(i>=0)rs[i]=r;else rs.push(r);p.v={...p.v,registros:rs};await guardarPedi(p)};
+  L.addEventListener("click",e=>{const row=e.target.closest(".pd");if(!row)return;
+    const b=e.target.closest("[data-e]");if(b){const nota=row.querySelector("[data-nota]").value.trim();reg(row,{estado:b.dataset.e,nota}).then(()=>{document.activeElement.blur();renderPedi()});return}
+    if(e.target.matches(".x")){const p=S.pedi.find(x=>x.id===row.dataset.id);if(p&&confirm(`¿Quitar "${p.v.texto}" y todos sus registros?`))S.refP.pedi.doc(p.id).delete()}});
+  L.addEventListener("change",e=>{if(e.target.matches("[data-nota]"))reg(e.target.closest(".pd"),{nota:e.target.value.trim()})});
+  L.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-nota]"))e.target.blur()});
+  L.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement.closest("#pdLista"))renderPedi()},0));
+  $("#pdCargar").onclick=()=>$("#pdArchivo").click();
+  $("#pdArchivo").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    let l;try{l=JSON.parse(await f.text()).peticiones}catch(x){return $("#pdErr").textContent="Ese archivo no se pudo leer. Elige lo-que-pedi.json."}
+    if(!Array.isArray(l)||!l.length||S.pedi.length)return;const t=Date.now(),b=fdb.batch();
+    for(const [i,texto] of l.entries())b.set(S.refP.pedi.doc("p"+i),{creado:t+i,...await cifrar({texto,registros:[]})});
+    await b.commit();$("#pdCargarBox").classList.add("hide")});
+  $("#pbFecha").value=hoyISO();
+  $("#pbAdd").onclick=async()=>{const texto=$("#pbTexto").value.trim(),fecha=$("#pbFecha").value;if(!texto||!fecha||!LLAVE)return;$("#pbTexto").value="";
+    S.refP.bien.doc().set({creado:Date.now(),...await cifrar({fecha,texto})})};
+  $("#pbLista").addEventListener("click",e=>{const r=e.target.closest(".pd-b");if(r&&e.target.matches(".x")&&confirm("¿Borrar esto?"))S.refP.bien.doc(r.dataset.id).delete()});
 }
 
 /* ---------- Arranque ---------- */
