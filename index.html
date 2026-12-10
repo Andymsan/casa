@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Nuestra casa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#f4efe7">
 <script src="apariencia.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -486,6 +489,15 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
 .bt-cargar{margin:-8px 0 26px;font-size:14.6px;color:var(--suave)}
 .bt-cargar .err{display:block;margin-top:4px}
 
+/* Día a día y anotar rápido */
+.bt-diario h3 .btn{font-family:var(--sans);font-style:normal}
+.ini-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.an-pills{margin:6px 0 16px}
+.an-ayuda{font-size:14px;margin:-8px 0 14px;min-height:1.2em}
+#anMonto{font-family:var(--mono);font-size:28px;padding:10px 14px 10px 30px}
+#anotarDlg{margin:auto}
+#anotarDlg .money:before{font-size:22px}
+
 /* Lo que le pedí: solo existe para Andrea */
 .pd-lista{max-width:900px}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 22px;align-items:center;padding:22px 0;border-bottom:1px dashed var(--linea)}
@@ -636,6 +648,11 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
         <button class="btn" data-ir="depas">Ver los depas</button>
       </div>
       <div class="arco" id="portadaArco"></div>
+    </div>
+
+    <div class="bloque">
+      <h3>Las cuentas</h3>
+      <div id="cuentaIni"></div>
     </div>
 
     <div class="bloque">
@@ -939,6 +956,20 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
     </div>
     <label class="f" style="margin-bottom:6px"><span>Ubicación: toca el mapa</span></label><div id="miniMapa"></div>
     <div class="dpie"><button type="button" class="btn linea" id="dCancel">Cancelar</button><button type="submit" class="btn">Guardar</button></div>
+  </form>
+</dialog>
+
+<!-- Anotar un gasto en tres toques -->
+<dialog id="anotarDlg">
+  <form id="anForm" method="dialog">
+    <h3>Anotar gasto</h3>
+    <label class="f"><span>Cuánto</span><div class="money"><input type="number" id="anMonto" min="0" step="0.01" inputmode="decimal" required></div></label>
+    <label class="f"><span>En qué</span><input type="text" id="anConcepto" placeholder="Súper, cena, Uber…"></label>
+    <span class="cap">Pagó</span><div class="frases an-pills" id="anPago"></div>
+    <span class="cap">Se reparte</span><div class="frases an-pills" id="anRep"></div>
+    <p class="suave an-ayuda" id="anAyuda"></p>
+    <label class="f"><span>Va en</span><select id="anEvento"></select></label>
+    <div class="dpie"><button type="button" class="btn linea" id="anCancel">Cancelar</button><button type="submit" class="btn">Anotar</button></div>
   </form>
 </dialog>
 
@@ -2035,7 +2066,7 @@ function propA(){const p=S.bitConf.propA;if(p!==undefined&&p!==null&&p!=="")retu
 function listenBit(){
   const meta={includeMetadataChanges:true},pw=s=>{if(s.metadata)setSync(!s.metadata.hasPendingWrites)};
   S.unsub.push(refB.momentos.onSnapshot(meta,s=>{pw(s);S.bitMraw=s.docs.map(d=>({id:d.id,...d.data()}));renderMomentos()}));
-  S.unsub.push(refB.cuentas.onSnapshot(meta,s=>{pw(s);S.bitGraw=s.docs.map(d=>({id:d.id,...d.data()}));renderCuentas()}));
+  S.unsub.push(refB.cuentas.onSnapshot(meta,s=>{pw(s);S.bitGraw=s.docs.map(d=>({id:d.id,...d.data()}));renderCuentas();avisoCuenta()}));
   S.unsub.push(refB.conf.onSnapshot(meta,async s=>{pw(s);const d=s.data()||{};
     S.bitConf=(d.privado&&LLAVE?await descifrar(d.privado):null)||{};renderCuentas();
     /* el enlace para cargar solo sale cuando la nube confirma que todavía no hay entradas de arranque */
@@ -2073,24 +2104,43 @@ async function renderMomentos(){
 }
 
 /* lo que pagó cada quien: sus gastos, más lo que le pasó al otro, menos lo que recibió */
+/* cada gasto se reparte: según lo que gana cada quien (lo normal), mitad y mitad, o era todo del otro */
+const REPARTOS={prop:"Según lo que ganamos",mitad:"Mitad y mitad",otro:"Era del otro"};
+const parteR=(g,pA)=>g.reparto==="mitad"?.5:g.reparto==="otro"?(g.pago==="andrea"?1:0):(100-pA)/100;
 function cuentaEvento(items,pA){
   const gs=items.filter(g=>g.v.tipo!=="transferencia"),tr=items.filter(g=>g.v.tipo==="transferencia");
   const suma=(l,q)=>l.filter(g=>g.v.pago===q&&hayMonto(g.v)).reduce((s,g)=>s+ +g.v.monto,0);
-  const total=suma(gs,"andrea")+suma(gs,"rafa");
+  const total=suma(gs,"andrea")+suma(gs,"rafa"),tocaR=gs.filter(g=>hayMonto(g.v)).reduce((s,g)=>s+ +g.v.monto*parteR(g.v,pA),0);
   const gA=suma(gs,"andrea"),gR=suma(gs,"rafa"),tA=suma(tr,"andrea"),tR=suma(tr,"rafa");
-  return {total,toca:{a:total*pA/100,r:total*(100-pA)/100},gA,gR,tA,tR,pagA:gA+tA-tR,pagR:gR+tR-tA,pend:items.filter(g=>!hayMonto(g.v)).length};
+  return {total,toca:{a:total-tocaR,r:tocaR},gA,gR,tA,tR,pagA:gA+tA-tR,pagR:gR+tR-tA,pend:items.filter(g=>!hayMonto(g.v)).length,hay:items.some(g=>hayMonto(g.v))};
 }
+/* saldo del día a día: positivo = Andrea le debe a Rafa */
+function saldoDiario(){const c=cuentaEvento(S.bitG.filter(g=>g.v.evento==="diario"),propA());return Math.round((c.pagR-c.toca.r)*100)/100}
+const fraseSaldo=d=>Math.abs(d)<1?"Están a mano.":d>0?`Andrea le debe ${mxc(d)} a Rafa.`:`Rafa le debe ${mxc(-d)} a Andrea.`;
+function diarioHTML(items,pA){
+  const d=saldoDiario(),c=cuentaEvento(items,pA),rec=[...items].reverse(),ver=S.verTodoDiario?rec:rec.slice(0,12);
+  return `<div class="bt-ev bt-diario" data-ev="diario">
+    <h3>Día a día<button class="btn chico" data-anotar>Anotar gasto</button></h3>
+    <p class="bt-frase" style="margin-top:0">${items.length?fraseSaldo(d):"Todavía no hay gastos del día a día."}</p>
+    ${c.pend?`<p class="bt-pend">${c.pend===1?"Falta 1 monto por confirmar":`Faltan ${c.pend} montos por confirmar`}.</p>`:""}
+    ${Math.abs(d)>=1?`<button class="btn chico linea" data-saldar style="margin-top:14px">Ya saldamos</button>`:""}
+    ${items.length?`<div class="bt-lista">${ver.map(filaGasto).join("")}</div>${rec.length>12?`<button class="lnk" data-vertodo style="margin-top:12px">${S.verTodoDiario?"Ver solo los últimos":"Ver todos ("+rec.length+")"}</button>`:""}`:""}
+  </div>`;
+}
+function filaGasto(g){const t=g.v.tipo==="transferencia",q=NOMBRE[g.v.pago]||"",o=g.v.pago==="rafa"?"Andrea":"Rafa";
+  const rep=t?"":g.v.reparto==="mitad"?" · mitad y mitad":g.v.reparto==="otro"?` · era de ${o}`:"";
+  const cuando=g.v.evento==="diario"&&g.creado?` · ${new Date(g.creado).toLocaleDateString("es-MX",{day:"numeric",month:"short"})}`:"";
+  return `<div class="bt-g" data-id="${g.id}"><div><div class="tx" contenteditable="true" data-campo="concepto">${esc(g.v.concepto)}</div>
+    <div class="quien">${t?`${q} le pasó a ${o}`:`Pagó ${q}`}${rep}${cuando}</div>
+    <div class="nt" contenteditable="true" data-campo="nota" data-ph="agregar nota">${esc(g.v.nota)}</div></div>
+    <div class="money"><input type="number" min="0" step="0.01" inputmode="decimal" data-monto value="${hayMonto(g.v)?+g.v.monto:""}" placeholder="por confirmar" aria-label="Monto"></div>
+    <button class="x" aria-label="Borrar">×</button></div>`}
 function eventoHTML(e,items,pA){
   const c=cuentaEvento(items,pA),dif=Math.round((c.pagR-c.toca.r)*100)/100;
   const frase=!c.total?"Todavía no hay gastos.":Math.abs(dif)<1?"Están a mano.":dif>0?`Rafa pagó ${mxc(dif)} de más.`:`A Rafa le faltan ${mxc(-dif)}.`;
   const detA=[c.gA?`${mxc(c.gA)} en gastos`:"",c.tA?`+ ${mxc(c.tA)} que le pasó a Rafa`:"",c.tR?`− ${mxc(c.tR)} que recibió de Rafa`:""].filter(Boolean).join(" ");
   const detR=[c.gR?`${mxc(c.gR)} en gastos`:"",c.tR?`+ ${mxc(c.tR)} que le pasó a Andrea`:"",c.tA?`− ${mxc(c.tA)} que recibió de Andrea`:""].filter(Boolean).join(" ");
-  const fila=g=>{const t=g.v.tipo==="transferencia",q=NOMBRE[g.v.pago]||"",o=g.v.pago==="rafa"?"Andrea":"Rafa";
-    return `<div class="bt-g" data-id="${g.id}"><div><div class="tx" contenteditable="true" data-campo="concepto">${esc(g.v.concepto)}</div>
-      <div class="quien">${t?`${q} le pasó a ${o}`:`Pagó ${q}`}</div>
-      <div class="nt" contenteditable="true" data-campo="nota" data-ph="agregar nota">${esc(g.v.nota)}</div></div>
-      <div class="money"><input type="number" min="0" step="0.01" inputmode="decimal" data-monto value="${hayMonto(g.v)?+g.v.monto:""}" placeholder="por confirmar" aria-label="Monto"></div>
-      <button class="x" aria-label="Borrar">×</button></div>`};
+  const fila=filaGasto;
   return `<div class="bt-ev" data-ev="${esc(e.id)}">
     <h3>${esc(e.nombre)}${items.length?"":`<button class="lnk" data-quitarev>Quitar evento</button>`}</h3>
     ${items.length?`<div class="bt-cif"><div>Total de gastos<b>${mxc(c.total)}</b></div><div class="cA">A Andrea le toca<b>${mxc(c.toca.a)}</b></div><div class="cR">A Rafa le toca<b>${mxc(c.toca.r)}</b></div></div>
@@ -2110,14 +2160,65 @@ async function renderCuentas(){
   if(document.activeElement!==$("#btPropA"))$("#btPropA").value=pA;
   $("#btPropR").textContent=pctTx(Math.round((100-pA)*100)/100);
   const evs=[...(S.bitConf.eventos||[])].sort((a,b)=>(b.creado||0)-(a.creado||0));
-  gs.forEach(g=>{if(!evs.some(e=>e.id===g.v.evento))evs.push({id:g.v.evento,nombre:"Sin evento"})});
+  gs.forEach(g=>{if(g.v.evento!=="diario"&&!evs.some(e=>e.id===g.v.evento))evs.push({id:g.v.evento,nombre:"Sin evento"})});
   /* no se repinta mientras alguien escribe en una fila */
   const foco=document.activeElement;
   if(!(foco&&foco.closest&&foco.closest("#btEventos")))
-    $("#btEventos").innerHTML=evs.map(e=>eventoHTML(e,gs.filter(g=>g.v.evento===e.id),pA)).join("")||`<div class="vacio">Crea un evento abajo para empezar a anotar.</div>`;
-  const sel=$("#gEvento"),antes=sel.value;
-  sel.innerHTML=evs.filter(e=>e.nombre!=="Sin evento").map(e=>`<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join("");
-  if(antes&&evs.some(e=>e.id===antes))sel.value=antes;
+    $("#btEventos").innerHTML=diarioHTML(gs.filter(g=>g.v.evento==="diario"),pA)+evs.map(e=>eventoHTML(e,gs.filter(g=>g.v.evento===e.id),pA)).join("");
+  const opts=`<option value="diario">Día a día</option>`+evs.filter(e=>e.nombre!=="Sin evento").map(e=>`<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join("");
+  for(const sel of [$("#gEvento"),$("#anEvento")]){const antes=sel.value;sel.innerHTML=opts;if(antes&&[...sel.options].some(o=>o.value===antes))sel.value=antes}
+  renderCuentaIni();
+}
+/* en Inicio: el saldo del día a día y un botón para anotar */
+function renderCuentaIni(){
+  const box=$("#cuentaIni");if(!box)return;const hay=S.bitG.some(g=>g.v.evento==="diario");
+  box.innerHTML=`<p class="bt-frase" style="margin:0">${hay?fraseSaldo(saldoDiario()):"Todavía no hay gastos anotados."}</p>
+    <div class="ini-cta"><button class="btn" data-anotar>Anotar gasto</button><button class="btn linea" data-saldo>Ver las cuentas</button></div>`;
+}
+/* anotar rápido: monto, qué fue, quién pagó y cómo se reparte */
+function abrirAnotar(){
+  const d=$("#anotarDlg");if(!d||d.open||!LLAVE)return;
+  $("#anForm").reset();S.anPago=S.quien;S.anRep=localStorage.getItem("casa-reparto")||"prop";$("#anEvento").value="diario";pintarAnotar();
+  d.showModal();setTimeout(()=>$("#anMonto").focus(),60);
+}
+function pintarAnotar(){
+  const otroN=S.anPago==="andrea"?"Rafa":"Andrea";
+  $("#anPago").innerHTML=["andrea","rafa"].map(q=>`<button type="button" class="pill${S.anPago===q?" on":""}" data-q="${q}">${q===S.quien?"Yo":NOMBRE[q]}</button>`).join("");
+  $("#anRep").innerHTML=Object.entries(REPARTOS).map(([k,n])=>`<button type="button" class="pill${S.anRep===k?" on":""}" data-r="${k}">${k==="otro"?"Era de "+otroN:n}</button>`).join("");
+  $("#anAyuda").textContent=S.anRep==="prop"?`Andrea ${pctTx(propA())} · Rafa ${pctTx(Math.round((100-propA())*100)/100)}`:S.anRep==="otro"?`${otroN} le debe todo a ${NOMBRE[S.anPago]}`:"";
+}
+function verCuentas(){S.bitSeg="cuentas";pintarBitSeg();showPanel("bitacora")}
+function cuentasEvents(){
+  $("#anPago").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){S.anPago=b.dataset.q;pintarAnotar()}});
+  $("#anRep").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){S.anRep=b.dataset.r;pintarAnotar()}});
+  $("#anCancel").onclick=()=>$("#anotarDlg").close();
+  $("#anForm").addEventListener("submit",async e=>{e.preventDefault();const m=+$("#anMonto").value;if(!(m>0))return $("#anMonto").focus();if(!LLAVE)return;
+    const g={evento:$("#anEvento").value||"diario",concepto:$("#anConcepto").value.trim()||"Gasto",monto:Math.round(m*100)/100,pago:S.anPago,tipo:"gasto",reparto:S.anRep,nota:""};
+    if(S.anRep!=="otro")try{localStorage.setItem("casa-reparto",S.anRep)}catch(x){}
+    $("#anotarDlg").close();refB.cuentas.doc().set({por:S.quien,creado:Date.now(),...await cifrar(g)});
+    const t=$("#toast");t.innerHTML=`<svg class="svgi"><use href="#i-monedas"/></svg><div><b>Anotado</b><span>${esc(g.concepto)} · ${mxc(g.monto)}</span></div>`;
+    t.classList.remove("hide");t.onclick=()=>{t.classList.add("hide");verCuentas()};clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),4000)});
+  document.addEventListener("click",e=>{
+    if(e.target.closest("[data-anotar]"))return abrirAnotar();
+    if(e.target.closest("[data-saldo]"))return verCuentas();
+    if(e.target.closest("[data-vertodo]")){S.verTodoDiario=!S.verTodoDiario;return renderCuentas()}
+    if(e.target.closest("[data-saldar]")){const d=saldoDiario();if(Math.abs(d)<1)return;const de=d>0?"andrea":"rafa",a=d>0?"rafa":"andrea";
+      if(!confirm(`¿${NOMBRE[de]} ya le pasó ${mxc(Math.abs(d))} a ${NOMBRE[a]}? Queda anotado y la cuenta vuelve a cero.`))return;
+      cifrar({evento:"diario",concepto:"Saldamos cuentas",monto:Math.abs(d),pago:de,tipo:"transferencia",nota:""}).then(c=>refB.cuentas.doc().set({por:S.quien,creado:Date.now(),...c}))}});
+  /* atajos: #anotar abre el anotar rápido, #saldo las cuentas (los usa el ícono del celular) */
+  const porHash=h=>{if(h==="#anotar"){setTimeout(abrirAnotar,250);return true}if(h==="#saldo"){S.bitSeg="cuentas";pintarBitSeg();history.replaceState(null,"","#bitacora");return true}};
+  porHash(location.hash);
+  addEventListener("hashchange",e=>{const h=new URL(e.newURL).hash;if(h==="#saldo"){verCuentas()}else if(h==="#anotar")abrirAnotar()});
+}
+/* aviso cuando el otro anota un gasto; sin montos ni conceptos, como los demás avisos */
+visto.cuentas=null;
+function avisoCuenta(){
+  const n=nuevos("cuentas",S.bitGraw||[],d=>d.id).filter(d=>d.por&&d.por!==S.quien).length;if(!n)return;
+  const tit=`${NOMBRE[otro()]} anotó ${n>1?n+" gastos":"un gasto"}`,t=$("#toast");
+  t.innerHTML=`<svg class="svgi"><use href="#i-monedas"/></svg><div><b>${esc(tit)}</b><span>Toca para ver las cuentas</span></div>`;
+  t.classList.remove("hide");t.onclick=()=>{t.classList.add("hide");verCuentas()};clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),7000);
+  if(document.visibilityState!=="visible"&&"Notification" in window&&Notification.permission==="granted"&&navigator.serviceWorker)
+    navigator.serviceWorker.ready.then(r=>r.showNotification(tit,{tag:"casa-cuentas",renotify:true,data:{url:"./#saldo"}})).catch(()=>{});
 }
 async function editarGasto(id,cambio){
   const g=S.bitG.find(x=>x.id===id);if(!g||!LLAVE)return;
@@ -2170,6 +2271,7 @@ function bitEvents(){
     const g=S.bitG.find(x=>x.id===t.closest(".bt-g").dataset.id),val=t.textContent.trim();
     if(g&&val!==(g.v[t.dataset.campo]||"")&&(val||t.dataset.campo==="nota"))editarGasto(g.id,{[t.dataset.campo]:val});
     setTimeout(()=>{if(!document.activeElement.closest("#btEventos"))renderCuentas()},0)});
+  cuentasEvents();
   pintarBitSeg();renderMomentos();renderCuentas();
 }
 
