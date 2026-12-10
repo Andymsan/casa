@@ -431,6 +431,60 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
 .err{color:var(--barro);font-size:15.7px;min-height:1.3em;margin-top:10px}
 .elige{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:760px){.gate{grid-template-columns:1fr}.gate .lado{padding:30px 30px 0;background:none}.gate .lado svg{width:200px}}
+
+/* Bitácora: línea de tiempo y gastos compartidos */
+.bt-dos{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:start}
+@media(max-width:900px){.bt-dos{grid-template-columns:minmax(0,1fr);gap:40px}}
+.bt-ley{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--tinta2)}
+.bt-ley i,.bt-tipos .pill i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.bt-tipos .pill.on i{box-shadow:0 0 0 2px var(--papel)}
+#btFecha{align-self:flex-start;width:auto}
+.bt-mes{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1.1;color:var(--titulo);margin:0 0 18px}
+.bt-mes:not(:first-child){margin-top:44px}
+.bt-linea{list-style:none;border-left:1px solid var(--linea);margin-left:5px}
+.bt-m{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0 0 28px 26px}
+.bt-m:last-child{padding-bottom:4px}
+.bt-m>i{position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 4px var(--papel)}
+.bt-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.bt-m p{font-size:17px;line-height:1.6;white-space:pre-wrap;margin-top:3px}
+.bt-m:hover .x,.bt-m:focus-within .x{opacity:1}
+.bt-prop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:44px;font-size:16.5px;color:var(--tinta2)}
+.bt-prop label{display:inline-flex;align-items:center;gap:8px}
+.bt-prop input{width:96px;text-align:right;font-family:var(--mono);padding:6px 10px}
+.bt-prop b{font-family:var(--mono);font-weight:400}
+.bt-ev{padding-bottom:56px}
+.bt-ev+.bt-ev{border-top:1px solid var(--linea);padding-top:48px}
+.bt-ev h3{font-size:clamp(30px,3.4vw,42px);font-style:italic;font-weight:400;margin-bottom:24px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.bt-cif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.bt-cif div{border-top:1px solid var(--tinta);padding-top:8px;font-size:14px;color:var(--tinta2)}
+.bt-cif b{display:block;font-family:var(--mono);font-weight:400;font-size:24px;color:var(--tinta);line-height:1.3}
+@media(max-width:620px){.bt-cif{grid-template-columns:1fr 1fr}.bt-cif div:first-child{grid-column:1/-1}}
+.bt-ev .parte small{display:block;font-size:13px;line-height:1.4;margin-top:2px}
+.bt-frase{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,34px);line-height:1.2;color:var(--titulo);margin:28px 0 4px}
+.bt-pend{font-size:14.6px;color:var(--barro)}
+.bt-lista{margin-top:30px}
+.bt-g{display:grid;grid-template-columns:minmax(0,1fr) 128px auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--linea)}
+.bt-g .tx,.bt-g .nt{outline:none;border-radius:6px}
+.bt-g .tx{font-size:17px}
+.bt-g .tx:focus,.bt-g .nt:focus{background:var(--papel2)}
+.bt-g .nt{font-size:14.6px;color:var(--suave)}
+.bt-g .nt:empty{display:none}.bt-g:focus-within .nt:empty{display:block}
+.bt-g:focus-within .nt:empty:before{content:attr(data-ph);opacity:.6}
+.bt-g .quien{font-size:13.5px;color:var(--suave)}
+.bt-g input{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;text-align:right;font-family:var(--mono);font-size:17px;padding:0 2px}
+.bt-g input:focus{border-bottom-color:var(--barro)}
+.bt-g input:placeholder-shown{border-bottom:1px dashed var(--barro)}
+.bt-g input::placeholder{color:var(--barro);font-family:var(--sans);font-size:14px;opacity:1}
+.bt-g:hover .x,.bt-g:focus-within .x{opacity:1}
+@media(max-width:560px){.bt-g{grid-template-columns:minmax(0,1fr) 112px auto;gap:8px}.bt-g input::placeholder{font-size:12.5px}}
+.bt-nuevo{margin-top:8px}
+.bt-nuevo h4{margin-bottom:14px}
+.bsub{display:none}.bsub.on{display:block}
+.bt-g .money:before{left:0}.bt-g .money input{padding-left:14px}
+.bt-g .money:has(input:placeholder-shown):before{display:none}
+@media(max-width:420px){.bt-largo{display:none}}
+.bt-cargar{margin:-8px 0 26px;font-size:14.6px;color:var(--suave)}
+.bt-cargar .err{display:block;margin-top:4px}
 </style>
 </head>
 <body>
@@ -458,6 +512,7 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
     <symbol id="i-sobre" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
     <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
     <symbol id="i-regalo" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></symbol>
+    <symbol id="i-libro" viewBox="0 0 24 24"><path d="M5.5 17.5v-11a2 2 0 0 1 2-2h11v13h-11a2 2 0 0 0 0 4h11"/><path d="M9.5 8.5h5.5M9.5 11.5h3.5"/></symbol>
     <symbol id="i-luna" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></symbol>
   </defs>
 </svg>
@@ -524,6 +579,7 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
       <button class="tab" aria-label="Por decidir" title="Por decidir" data-p="pendientes"><svg class="svgi"><use href="#i-lista"/></svg><span class="tx">Por decidir</span></button>
       <button class="tab" aria-label="La casa" title="La casa" data-p="casa"><svg class="svgi"><use href="#i-canasta"/></svg><span class="tx">La casa</span></button>
       <button class="tab" aria-label="Nosotros" title="Nosotros" data-p="cartas"><svg class="svgi"><use href="#i-corazon"/></svg><span class="tx">Nosotros</span><i class="aviso-punto hide" id="cartaPunto"></i></button>
+      <button class="tab" aria-label="Bitácora" title="Bitácora" data-p="bitacora"><svg class="svgi"><use href="#i-libro"/></svg><span class="tx">Bitácora</span></button>
       <button class="tab" aria-label="Calendario" title="Calendario" data-p="calendario"><svg class="svgi"><use href="#i-cal"/></svg><span class="tx">Calendario</span></button>
     </nav>
     <div class="pie">
@@ -722,6 +778,55 @@ dialog h3{font-size:35.8px;font-style:italic;font-weight:400;margin-bottom:16px}
     </div>
     </div>
     <button class="lnk hide" id="llaveOlvidar" style="margin-top:30px">Olvidar la frase en este aparato</button>
+  </section>
+
+  <!-- Bitácora -->
+  <section class="panel" id="p-bitacora">
+    <div class="cab"><div><h2>Bitácora</h2><p>Lo que vamos viviendo y lo que acordamos. Se guarda cifrado con su frase.</p></div></div>
+    <div class="seg" id="btSeg"><button data-b="momentos" class="on">Momentos<span class="bt-largo"> y acuerdos</span></button><button data-b="cuentas">Gastos compartidos</button></div>
+    <div class="bt-cargar hide" id="btCargarBox"><button class="lnk" id="btCargar">Cargar entradas iniciales desde un archivo</button><input type="file" id="btArchivo" accept=".json,application/json" hidden><span class="err" id="btCargarErr"></span></div>
+
+    <div class="bsub on" id="b-momentos">
+      <div class="bt-dos">
+        <div class="hoja escribir">
+          <h4>Agregar</h4>
+          <input type="date" id="btFecha" aria-label="Fecha">
+          <div class="frases bt-tipos" id="btTipos"></div>
+          <textarea id="btTexto" rows="4" placeholder="Qué pasó o qué acordamos"></textarea>
+          <button class="btn" id="btAdd">Guardar</button>
+        </div>
+        <div id="btLinea"></div>
+      </div>
+    </div>
+
+    <div class="bsub" id="b-cuentas">
+      <div class="bt-prop">
+        <span>Se reparte según lo que gana cada quien</span>
+        <label class="cA">Andrea <input type="number" id="btPropA" min="0" max="100" step="0.01" inputmode="decimal">%</label>
+        <span class="cR">Rafa <b id="btPropR"></b></span>
+      </div>
+      <div id="btEventos"></div>
+      <div class="bt-dos bt-nuevo">
+        <div class="hoja">
+          <h4>Agregar a la cuenta</h4>
+          <label class="f"><span>Concepto</span><input type="text" id="gConcepto" placeholder="Taxi al aeropuerto"></label>
+          <div class="g2">
+            <label class="f"><span>Monto</span><div class="money"><input type="number" id="gMonto" min="0" step="0.01" inputmode="decimal" placeholder="por confirmar"></div></label>
+            <label class="f"><span>Tipo</span><select id="gTipo"><option value="gasto">Gasto</option><option value="transferencia">Transferencia entre los dos</option></select></label>
+          </div>
+          <div class="g2">
+            <label class="f"><span id="gPagoTx">Pagó</span><select id="gPago"><option value="andrea">Andrea</option><option value="rafa">Rafa</option></select></label>
+            <label class="f"><span>Evento</span><select id="gEvento"></select></label>
+          </div>
+          <label class="f"><span>Nota</span><input type="text" id="gNota" placeholder="Opcional"></label>
+          <button class="btn" id="gAdd">Agregar</button>
+        </div>
+        <div>
+          <h4>Nuevo evento</h4>
+          <div class="agregar"><input type="text" id="evNombre" placeholder="Fin de semana en Valle, 14–16 feb"><button class="btn" id="evAdd">Crear</button></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="panel" id="p-calendario">
@@ -984,7 +1089,7 @@ async function start(quien,u){
   await llaveGuardada();
   if(!LLAVE)await pedirFrase();
   $("#gate").classList.add("hide");$("#app").classList.remove("hide");
-  listen();
+  listen();listenBit();
   if(!S.booted){S.booted=true;bootUI()}
 }
 
@@ -1876,13 +1981,174 @@ function renderMarkers(){
   });
 }
 
+/* ---------- Bitácora ----------
+   Momentos y acuerdos, y gastos compartidos. Todo va cifrado con la frase, como el diario.
+   Las entradas de arranque no viven en este archivo (la página es pública): están en bitacora-inicial.json,
+   que se queda en la compu de Andrea (fuera de git). Se eligen con "Cargar entradas iniciales", que solo
+   aparece mientras la bitácora no tenga sus entradas de arranque, y se suben cifradas una sola vez. */
+const refB={
+  momentos:fdb.collection("casa").doc("hogar").collection("bitacora"),
+  cuentas:fdb.collection("casa").doc("hogar").collection("cuentas"),
+  conf:fdb.collection("casa").doc("bitacora")
+};
+const TIPOS_M={bonito:["Momento bonito","--mango"],dificil:["Momento difícil","--barro"],acuerdo:["Acuerdo","--limon"],terapia:["Terapia","--titulo"]};
+Object.assign(S,{bitSeg:"momentos",bitTipo:"bonito",bitM:[],bitG:[],bitConf:{}});
+const mxc=n=>{n=Math.round((+n||0)*100)/100;return "$"+n.toLocaleString("es-MX",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+const pctTx=n=>(+n).toLocaleString("es-MX",{maximumFractionDigits:2})+"%";
+const mesLargo=m=>{const s=new Date(m+"-01T12:00").toLocaleDateString("es-MX",{month:"long",year:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1)};
+const diaCorto=f=>new Date(f+"T12:00").toLocaleDateString("es-MX",{weekday:"short",day:"numeric"});
+const hayMonto=g=>g.monto!==null&&g.monto!==undefined&&g.monto!==""&&!isNaN(+g.monto);
+/* si nadie ha escrito la proporción, se usa la de los sueldos en Gastos */
+function propA(){const p=S.bitConf.propA;if(p!==undefined&&p!==null&&p!=="")return +p;const sh=shares();return sh.sinDatos?50:Math.round(sh.a*10000)/100}
+
+function listenBit(){
+  const meta={includeMetadataChanges:true},pw=s=>{if(s.metadata)setSync(!s.metadata.hasPendingWrites)};
+  S.unsub.push(refB.momentos.onSnapshot(meta,s=>{pw(s);S.bitMraw=s.docs.map(d=>({id:d.id,...d.data()}));renderMomentos()}));
+  S.unsub.push(refB.cuentas.onSnapshot(meta,s=>{pw(s);S.bitGraw=s.docs.map(d=>({id:d.id,...d.data()}));renderCuentas()}));
+  S.unsub.push(refB.conf.onSnapshot(meta,async s=>{pw(s);const d=s.data()||{};
+    S.bitConf=(d.privado&&LLAVE?await descifrar(d.privado):null)||{};renderCuentas();
+    /* el enlace para cargar solo sale cuando la nube confirma que todavía no hay entradas de arranque */
+    S.bitSembrado=!!d.sembrado;$("#btCargarBox").classList.toggle("hide",S.bitSembrado||!!(s.metadata&&s.metadata.fromCache))}));
+}
+async function guardarConfB(obj){S.bitConf={...S.bitConf,...obj};if(LLAVE)await refB.conf.set({privado:await cifrar(S.bitConf)},{merge:true})}
+/* sube las entradas de arranque una sola vez; ids fijos para que no se dupliquen */
+async function sembrarBit(I){
+  if(S.bitSembrado||!LLAVE||S.bitSembrando)return;S.bitSembrando=true;
+  try{
+    const b=fdb.batch(),t=Date.now(),ms=I.momentos||[];
+    for(const [i,m] of ms.entries())b.set(refB.momentos.doc("m"+i),{por:"andrea",creado:t+ms.length-i,...await cifrar(m)});
+    const eventos=[...(S.bitConf.eventos||[])];
+    for(const [j,e] of (I.eventos||[]).entries()){const id="e"+j;if(!eventos.some(x=>x.id===id))eventos.push({id,nombre:e.nombre,creado:t+j});
+      for(const [i,g] of (e.gastos||[]).entries())b.set(refB.cuentas.doc(id+"g"+i),{por:"andrea",creado:t+i,...await cifrar({evento:id,nota:"",...g})})}
+    const conf={...S.bitConf,eventos};if(I.propA!==undefined&&(S.bitConf.propA===undefined||S.bitConf.propA===null))conf.propA=I.propA;
+    S.bitConf=conf;b.set(refB.conf,{sembrado:true,privado:await cifrar(conf)},{merge:true});
+    await b.commit();S.bitSembrado=true;
+  }catch(e){console.warn("bitácora",e);throw e}finally{S.bitSembrando=false}
+}
+
+let momV=0;
+async function renderMomentos(){
+  if(!S.booted||!LLAVE)return;const v=++momV;
+  const ents=(await Promise.all((S.bitMraw||[]).map(async e=>({id:e.id,creado:e.creado||0,v:await descifrar(e)})))).filter(e=>e.v);
+  if(v!==momV)return;
+  ents.sort((a,b)=>(b.v.fecha||"").localeCompare(a.v.fecha||"")||b.creado-a.creado);S.bitM=ents;
+  let mes="",h="";
+  ents.forEach(e=>{const m=(e.v.fecha||"").slice(0,7);
+    if(m!==mes){if(mes)h+="</ol>";mes=m;h+=`<h4 class="bt-mes">${mesLargo(m)}</h4><ol class="bt-linea">`}
+    const t=TIPOS_M[e.v.tipo]||TIPOS_M.bonito;
+    h+=`<li class="bt-m" data-id="${e.id}"><i style="background:var(${t[1]})"></i><div><div class="bt-meta"><span>${esc(diaCorto(e.v.fecha))}</span><span>${t[0]}</span></div><p>${esc(e.v.texto)}</p></div><button class="x" aria-label="Borrar">×</button></li>`});
+  if(mes)h+="</ol>";
+  $("#btLinea").innerHTML=h||`<div class="vacio">Todavía no hay nada aquí. Lo primero que pase o acuerden, va aquí.</div>`;
+}
+
+/* lo que pagó cada quien: sus gastos, más lo que le pasó al otro, menos lo que recibió */
+function cuentaEvento(items,pA){
+  const gs=items.filter(g=>g.v.tipo!=="transferencia"),tr=items.filter(g=>g.v.tipo==="transferencia");
+  const suma=(l,q)=>l.filter(g=>g.v.pago===q&&hayMonto(g.v)).reduce((s,g)=>s+ +g.v.monto,0);
+  const total=suma(gs,"andrea")+suma(gs,"rafa");
+  const gA=suma(gs,"andrea"),gR=suma(gs,"rafa"),tA=suma(tr,"andrea"),tR=suma(tr,"rafa");
+  return {total,toca:{a:total*pA/100,r:total*(100-pA)/100},gA,gR,tA,tR,pagA:gA+tA-tR,pagR:gR+tR-tA,pend:items.filter(g=>!hayMonto(g.v)).length};
+}
+function eventoHTML(e,items,pA){
+  const c=cuentaEvento(items,pA),dif=Math.round((c.pagR-c.toca.r)*100)/100;
+  const frase=!c.total?"Todavía no hay gastos.":Math.abs(dif)<1?"Están a mano.":dif>0?`Rafa pagó ${mxc(dif)} de más.`:`A Rafa le faltan ${mxc(-dif)}.`;
+  const detA=[c.gA?`${mxc(c.gA)} en gastos`:"",c.tA?`+ ${mxc(c.tA)} que le pasó a Rafa`:"",c.tR?`− ${mxc(c.tR)} que recibió de Rafa`:""].filter(Boolean).join(" ");
+  const detR=[c.gR?`${mxc(c.gR)} en gastos`:"",c.tR?`+ ${mxc(c.tR)} que le pasó a Andrea`:"",c.tA?`− ${mxc(c.tA)} que recibió de Andrea`:""].filter(Boolean).join(" ");
+  const fila=g=>{const t=g.v.tipo==="transferencia",q=NOMBRE[g.v.pago]||"",o=g.v.pago==="rafa"?"Andrea":"Rafa";
+    return `<div class="bt-g" data-id="${g.id}"><div><div class="tx" contenteditable="true" data-campo="concepto">${esc(g.v.concepto)}</div>
+      <div class="quien">${t?`${q} le pasó a ${o}`:`Pagó ${q}`}</div>
+      <div class="nt" contenteditable="true" data-campo="nota" data-ph="agregar nota">${esc(g.v.nota)}</div></div>
+      <div class="money"><input type="number" min="0" step="0.01" inputmode="decimal" data-monto value="${hayMonto(g.v)?+g.v.monto:""}" placeholder="por confirmar" aria-label="Monto"></div>
+      <button class="x" aria-label="Borrar">×</button></div>`};
+  return `<div class="bt-ev" data-ev="${esc(e.id)}">
+    <h3>${esc(e.nombre)}${items.length?"":`<button class="lnk" data-quitarev>Quitar evento</button>`}</h3>
+    ${items.length?`<div class="bt-cif"><div>Total de gastos<b>${mxc(c.total)}</b></div><div class="cA">A Andrea le toca<b>${mxc(c.toca.a)}</b></div><div class="cR">A Rafa le toca<b>${mxc(c.toca.r)}</b></div></div>
+    <div class="partes"><div class="parte a">Andrea ha pagado<b>${mxc(c.pagA)}</b><small>${detA||"Nada todavía"}</small></div><div class="parte r">Rafa ha pagado<b>${mxc(c.pagR)}</b><small>${detR||"Nada todavía"}</small></div></div>
+    <p class="bt-frase">${frase}</p>
+    ${c.pend?`<p class="bt-pend">${c.pend===1?"Falta 1 monto por confirmar":`Faltan ${c.pend} montos por confirmar`}; la cuenta se ajusta cuando lo escriban.</p>`:""}
+    <div class="bt-lista">${items.map(fila).join("")}</div>`:`<div class="vacio">Sin gastos todavía. Agrégalos abajo.</div>`}
+  </div>`;
+}
+let ctaV=0;
+async function renderCuentas(){
+  if(!S.booted||!LLAVE)return;const v=++ctaV;
+  const gs=(await Promise.all((S.bitGraw||[]).map(async g=>({id:g.id,creado:g.creado||0,v:await descifrar(g)})))).filter(g=>g.v);
+  if(v!==ctaV)return;
+  gs.sort((a,b)=>a.creado-b.creado);S.bitG=gs;
+  const pA=propA();
+  if(document.activeElement!==$("#btPropA"))$("#btPropA").value=pA;
+  $("#btPropR").textContent=pctTx(Math.round((100-pA)*100)/100);
+  const evs=[...(S.bitConf.eventos||[])].sort((a,b)=>(b.creado||0)-(a.creado||0));
+  gs.forEach(g=>{if(!evs.some(e=>e.id===g.v.evento))evs.push({id:g.v.evento,nombre:"Sin evento"})});
+  /* no se repinta mientras alguien escribe en una fila */
+  const foco=document.activeElement;
+  if(!(foco&&foco.closest&&foco.closest("#btEventos")))
+    $("#btEventos").innerHTML=evs.map(e=>eventoHTML(e,gs.filter(g=>g.v.evento===e.id),pA)).join("")||`<div class="vacio">Crea un evento abajo para empezar a anotar.</div>`;
+  const sel=$("#gEvento"),antes=sel.value;
+  sel.innerHTML=evs.filter(e=>e.nombre!=="Sin evento").map(e=>`<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join("");
+  if(antes&&evs.some(e=>e.id===antes))sel.value=antes;
+}
+async function editarGasto(id,cambio){
+  const g=S.bitG.find(x=>x.id===id);if(!g||!LLAVE)return;
+  const nv={...g.v,...cambio};g.v=nv;refB.cuentas.doc(id).update(await cifrar(nv));
+}
+function pintarBitSeg(){
+  $$("#btSeg button").forEach(b=>b.classList.toggle("on",b.dataset.b===S.bitSeg));
+  $$("#p-bitacora .bsub").forEach(x=>x.classList.toggle("on",x.id==="b-"+S.bitSeg));
+}
+function bitEvents(){
+  $("#btSeg").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){S.bitSeg=b.dataset.b;pintarBitSeg()}});
+  /* momentos */
+  $("#btFecha").value=hoyISO();
+  $("#btTipos").innerHTML=Object.entries(TIPOS_M).map(([k,[n,c]])=>`<button class="pill${k===S.bitTipo?" on":""}" data-t="${k}"><i style="background:var(${c})"></i>${n}</button>`).join("");
+  $("#btTipos").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;S.bitTipo=b.dataset.t;$$("#btTipos .pill").forEach(x=>x.classList.toggle("on",x===b))});
+  $("#btAdd").onclick=async()=>{const texto=$("#btTexto").value.trim(),fecha=$("#btFecha").value;if(!texto||!fecha||!LLAVE)return;
+    $("#btTexto").value="";refB.momentos.doc().set({por:S.quien,creado:Date.now(),...await cifrar({fecha,tipo:S.bitTipo,texto})})};
+  $("#btLinea").addEventListener("click",e=>{const li=e.target.closest(".bt-m");if(!li||!e.target.matches(".x"))return;
+    const m=S.bitM.find(x=>x.id===li.dataset.id);if(m&&confirm(`¿Borrar "${m.v.texto.slice(0,60)}${m.v.texto.length>60?"…":""}"?`))refB.momentos.doc(m.id).delete()});
+  /* gastos compartidos */
+  $("#btPropA").addEventListener("change",e=>{let p=Math.round(+e.target.value*100)/100;if(isNaN(p))return;p=Math.min(100,Math.max(0,p));guardarConfB({propA:p});renderCuentas()});
+  $("#gPago").value=S.quien;
+  $("#gTipo").addEventListener("change",()=>{$("#gPagoTx").textContent=$("#gTipo").value==="transferencia"?"Lo pasó":"Pagó"});
+  $("#gAdd").onclick=async()=>{const concepto=$("#gConcepto").value.trim(),evento=$("#gEvento").value,m=$("#gMonto").value;
+    if(!concepto)return $("#gConcepto").focus();if(!evento)return $("#evNombre").focus();if(!LLAVE)return;
+    const g={evento,concepto,monto:m===""?null:Math.round(+m*100)/100,pago:$("#gPago").value,tipo:$("#gTipo").value,nota:$("#gNota").value.trim()};
+    $("#gConcepto").value=$("#gMonto").value=$("#gNota").value="";
+    refB.cuentas.doc().set({por:S.quien,creado:Date.now(),...await cifrar(g)})};
+  $("#evAdd").onclick=()=>{const nombre=$("#evNombre").value.trim();if(!nombre)return;$("#evNombre").value="";
+    const id="ev"+Date.now().toString(36);guardarConfB({eventos:[...(S.bitConf.eventos||[]),{id,nombre,creado:Date.now()}]}).then(()=>{$("#gEvento").value=id});renderCuentas()};
+  $("#evNombre").addEventListener("keydown",e=>{if(e.key==="Enter")$("#evAdd").click()});
+  /* carga única de las entradas de arranque desde el archivo de la compu */
+  $("#btCargar").onclick=()=>{$("#btCargarErr").textContent="";$("#btArchivo").click()};
+  $("#btArchivo").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    const err=$("#btCargarErr");err.textContent="";
+    let I;try{I=JSON.parse(await f.text())}catch(x){return err.textContent="Ese archivo no se pudo leer. Elige bitacora-inicial.json."}
+    const nM=(I.momentos||[]).length,nG=(I.eventos||[]).reduce((s,x)=>s+(x.gastos||[]).length,0);
+    if(!nM&&!nG)return err.textContent="Ese archivo no trae entradas de la bitácora.";
+    if(!confirm(`Se van a subir cifrados ${nM} momentos y ${nG} gastos. Esto se hace una sola vez. ¿Seguir?`))return;
+    try{await sembrarBit(I);$("#btCargarBox").classList.add("hide")}catch(x){err.textContent="No se pudo subir: "+x.message}});
+  const ev=$("#btEventos");
+  ev.addEventListener("click",e=>{
+    const r=e.target.closest(".bt-g");
+    if(r&&e.target.matches(".x")){const g=S.bitG.find(x=>x.id===r.dataset.id);if(g&&confirm(`¿Borrar "${g.v.concepto}"?`))refB.cuentas.doc(g.id).delete();return}
+    if(e.target.matches("[data-quitarev]")){const id=e.target.closest(".bt-ev").dataset.ev;guardarConfB({eventos:(S.bitConf.eventos||[]).filter(x=>x.id!==id)});renderCuentas()}});
+  ev.addEventListener("change",e=>{if(!e.target.matches("[data-monto]"))return;const v=e.target.value;
+    editarGasto(e.target.closest(".bt-g").dataset.id,{monto:v===""?null:Math.round(+v*100)/100}).then(()=>{e.target.blur();renderCuentas()})});
+  ev.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.isContentEditable||e.target.matches("[data-monto]"))){e.preventDefault();e.target.blur()}});
+  ev.addEventListener("focusout",e=>{const t=e.target;if(!t.dataset||!t.dataset.campo)return;
+    const g=S.bitG.find(x=>x.id===t.closest(".bt-g").dataset.id),val=t.textContent.trim();
+    if(g&&val!==(g.v[t.dataset.campo]||"")&&(val||t.dataset.campo==="nota"))editarGasto(g.id,{[t.dataset.campo]:val});
+    setTimeout(()=>{if(!document.activeElement.closest("#btEventos"))renderCuentas()},0)});
+  pintarBitSeg();renderMomentos();renderCuentas();
+}
+
 /* ---------- Arranque ---------- */
 function bootUI(){
   $("#portadaArco").innerHTML=$("#tplArco").innerHTML;
   const opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
   ["luz","elevador","cajon","mascotas","balcon","cocina"].forEach(k=>$("#dForm").elements[k].innerHTML=opt(SINO));
   $("#dForm").elements.estado.innerHTML=opt(ESTADOS);
-  bindInputs();pptoEvents();escEvents();escEventsA();cartaEvents();presEvents();llaveEvents();chatEvents();diarioEvents();notiEvents();deseoEvents();listEvents();calEvents();buildMap();lugaresEvents();
+  bindInputs();pptoEvents();escEvents();escEventsA();cartaEvents();presEvents();llaveEvents();chatEvents();diarioEvents();notiEvents();deseoEvents();listEvents();calEvents();buildMap();lugaresEvents();bitEvents();
   $("#rentRange").addEventListener("input",ev=>{rentaSim=+ev.target.value;renderCalc()});
   $("#tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)showPanel(t.dataset.p)});
   addEventListener("hashchange",()=>showPanel(location.hash.slice(1)));
