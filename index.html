@@ -562,6 +562,8 @@ details.hoja[open]{padding-bottom:22px}
   .ln-et{grid-template-columns:136px minmax(0,1fr) auto}
 }
 
+#guardado summary{cursor:pointer}#guardado summary h3{display:inline;font-size:clamp(20px,2vw,26px)}
+#guardado>p{margin:14px 0}#guardado h4{margin:30px 0 14px;font-weight:600;color:var(--titulo)}
 /* Música */
 .mu-dos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px 48px;align-items:start}
 .mu-dos aside{position:sticky;top:24px}
@@ -706,16 +708,9 @@ details.hoja[open]{padding-bottom:22px}
   <aside class="menu">
     <div class="marca">Lo que construimos<small>Andrea y Rafa</small></div>
     <nav class="tabs" id="tabs">
-      <button class="tab" aria-label="Inicio" title="Inicio" data-p="inicio"><svg class="svgi"><use href="#i-casa"/></svg><span class="tx">Inicio</span></button>
-      <button class="tab" aria-label="Mapa" title="Mapa" data-p="mapa"><svg class="svgi"><use href="#i-mapa"/></svg><span class="tx">Mapa</span></button>
-      <button class="tab" aria-label="Gastos" title="Gastos" data-p="gastos"><svg class="svgi"><use href="#i-monedas"/></svg><span class="tx">Gastos</span></button>
-      <button class="tab" aria-label="Depas" title="Depas" data-p="depas"><svg class="svgi"><use href="#i-edificio"/></svg><span class="tx">Depas</span></button>
-      <button class="tab" aria-label="Por decidir" title="Por decidir" data-p="pendientes"><svg class="svgi"><use href="#i-lista"/></svg><span class="tx">Por decidir</span></button>
-      <button class="tab" aria-label="La casa" title="La casa" data-p="casa"><svg class="svgi"><use href="#i-canasta"/></svg><span class="tx">La casa</span></button>
-      <button class="tab" aria-label="Nosotros" title="Nosotros" data-p="cartas"><svg class="svgi"><use href="#i-corazon"/></svg><span class="tx">Nosotros</span><i class="aviso-punto hide" id="cartaPunto"></i></button>
+      <button class="tab" aria-label="Inicio" title="Inicio" data-p="inicio"><svg class="svgi"><use href="#i-casa"/></svg><span class="tx">Inicio</span><i class="aviso-punto hide" id="cartaPunto"></i></button>
       <button class="tab" aria-label="Música" title="Música" data-p="musica"><svg class="svgi"><use href="#i-nota"/></svg><span class="tx">Música</span></button>
       <button class="tab" aria-label="Bitácora" title="Bitácora" data-p="bitacora"><svg class="svgi"><use href="#i-libro"/></svg><span class="tx">Bitácora</span></button>
-      <button class="tab" aria-label="Calendario" title="Calendario" data-p="calendario"><svg class="svgi"><use href="#i-cal"/></svg><span class="tx">Calendario</span></button>
     </nav>
     <div class="pie">
       <div class="fila estado pres" id="presPie"></div>
@@ -737,7 +732,7 @@ details.hoja[open]{padding-bottom:22px}
         <h1 style="margin-top:22px">Lo que <span>construimos</span></h1>
         <p class="bajada ital serif" style="font-size:clamp(20px,1.8vw,25px)">Fuiste mi casita, te amé mucho chiquelique.</p>
         <div id="avisoCarta"></div>
-        <button class="btn" data-ir="depas">Ver los depas</button>
+        <button class="btn" data-ir="bitacora">Abrir la bitácora</button>
       </div>
       <div class="arco" id="portadaArco"></div>
     </div>
@@ -745,11 +740,6 @@ details.hoja[open]{padding-bottom:22px}
     <div class="bloque">
       <h3>Las cuentas</h3>
       <div id="cuentaIni"></div>
-    </div>
-
-    <div class="bloque">
-      <h3>Ahora mismo</h3>
-      <div class="ahora" id="ahora"></div>
     </div>
 
     <div class="bloque">
@@ -768,6 +758,14 @@ details.hoja[open]{padding-bottom:22px}
       <p class="suave" style="max-width:620px;margin-bottom:18px">Cada quien puede bajar todo lo compartido: bitácora, diario, chat, cartitas, cuentas, depas y listas. El archivo sale sin cifrar, así que conviene guardarlo en un lugar seguro.</p>
       <div class="ini-cta" style="margin-top:0"><button class="btn" id="bjLeer">Bajar para leer</button><button class="btn linea" id="bjJson">Bajar respaldo</button></div>
     </div>
+
+    <details class="bloque" id="guardado">
+      <summary><h3>Guardado</h3></summary>
+      <p class="suave">Apartados que ya no están en el menú. Todo lo que tenían sigue aquí.</p>
+      <div class="frases" id="guardadoBtns"><button class="pill" data-ir="mapa">Mapa</button><button class="pill" data-ir="gastos">Gastos</button><button class="pill" data-ir="depas">Depas</button><button class="pill" data-ir="pendientes">Por decidir</button><button class="pill" data-ir="casa">La casa</button><button class="pill" data-ir="cartas">Nosotros</button><button class="pill" data-ir="calendario">Calendario</button></div>
+      <h4>Resumen de los depas</h4>
+      <div class="ahora" id="ahora"></div>
+    </details>
   </section>
 
   <!-- Mapa -->
@@ -1377,7 +1375,7 @@ function listen(){
 function showPanel(p){
   if(!document.getElementById("p-"+p))p="inicio";
   $$(".panel").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
-  $$("#tabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.p===p));
+  $$("#tabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.p===p||t.dataset.p==="inicio"&&!$(`#tabs [data-p="${p}"]`)));
   if(location.hash!=="#"+p)history.replaceState(null,"","#"+p);
   if(p==="cartas")setTimeout(leido,50);
   if(p==="musica"&&S.ln)pintarMusica();
@@ -1652,7 +1650,7 @@ function notiEvents(){
 }
 
 /* ---------- Cartitas ---------- */
-const FRASES=["Te quiero mucho","Que tengas un excelente día","Te dejé algo","Te mandé un regalo","Te amo, chiquelique"];
+const FRASES=["Te quiero mucho","Que tengas un excelente día","Te dejé algo","Te mandé un regalo"];
 const fechaCorta=t=>new Date(t).toLocaleString("es-MX",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 function sobreHTML(c,mia){
   const ahora=Date.now(),sellada=c.abrirDesde&&ahora<c.abrirDesde,icono=c.tipo==="regalo"?"regalo":"corazon";
@@ -2812,12 +2810,12 @@ function bajarEvents(){
 const ESTADOS_P={si:["Sí","--andrea"],medias:["A medias","--mango"],no:["No","--papaya"]};
 Object.assign(S,{pedi:[],pediBien:[]});
 /* al cambiar de cuenta se borra de la página; prepPedi lo vuelve a armar solo si entra Andrea */
-function quitarPedi(){const t=$('#tabs [data-p="pedi"]'),p=$("#p-pedi");t&&t.remove();p&&p.remove();S.pedi=[];S.pediBien=[];S.pediRaw=[];S.bienRaw=[]}
+function quitarPedi(){const t=$('#guardadoBtns [data-ir="pedi"]'),p=$("#p-pedi");t&&t.remove();p&&p.remove();S.pedi=[];S.pediBien=[];S.pediRaw=[];S.bienRaw=[]}
 auth.onAuthStateChanged(quitarPedi);
 function prepPedi(u){
   if(S.quien!=="andrea")return quitarPedi();
-  if(!$('#tabs [data-p="pedi"]')){
-    $('#tabs [data-p="bitacora"]').insertAdjacentHTML("afterend",`<button class="tab" aria-label="Lo que le pedí" title="Lo que le pedí" data-p="pedi"><svg class="svgi"><use href="#i-hoja"/></svg><span class="tx">Lo que le pedí</span></button>`);
+  if(!$('#guardadoBtns [data-ir="pedi"]')){
+    $("#guardadoBtns").insertAdjacentHTML("beforeend",`<button class="pill" data-ir="pedi">Lo que le pedí</button>`);
     $("#p-calendario").insertAdjacentHTML("beforebegin",`<section class="panel" id="p-pedi">
       <div class="cab"><div><h2>Lo que le pedí</h2><p>Solo tú ves esto. Rafa no tiene esta pestaña y su cuenta no puede leer estos datos.</p></div></div>
       <div class="pd-ley"><span><i style="background:var(--andrea)"></i>Sí</span><span><i style="background:var(--mango)"></i>A medias</span><span><i style="background:var(--papaya)"></i>No</span><span>Últimos 8 registros; el % es de las últimas 4 semanas.</span></div>
