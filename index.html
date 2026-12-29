@@ -562,6 +562,30 @@ details.hoja[open]{padding-bottom:22px}
   .ln-et{grid-template-columns:136px minmax(0,1fr) auto}
 }
 
+/* Música */
+.mu-dos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px 48px;align-items:start}
+.mu-dos aside{position:sticky;top:24px}
+#muRep iframe{display:block;width:100%;border:0;border-radius:14px}
+.mu-todo{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--tinta2);margin-top:10px}
+#muF{margin-top:18px}#muF .err:empty{display:none}#muErr{color:var(--tinta2)}
+.mu-ayuda{margin-top:14px;font-size:15px;color:var(--tinta2)}.mu-ayuda summary{cursor:pointer}.mu-ayuda p{margin-top:8px;line-height:1.6}
+.mu-c{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--linea)}
+.mu-c>img,.mu-sin{width:88px;height:88px;border-radius:12px;object-fit:cover}
+.mu-sin{display:grid;place-items:center;background:var(--papel2);color:var(--suave)}.mu-sin .svgi{width:30px;height:30px}
+.mu-c.on>img,.mu-c.on .mu-sin{outline:2px solid var(--titulo);outline-offset:3px}
+.mu-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 18px}.mu-cab>div:first-child{flex:1;min-width:150px}
+.mu-cab h3{font-size:21px;line-height:1.25}.mu-cab .suave{font-size:15px}
+.mu-bt{display:flex;align-items:center;gap:14px}
+.mu-por{display:block;margin-top:12px}.mu-por small{display:block;font-size:13.5px}
+.mu-por p{white-space:pre-wrap;font-size:16.5px;line-height:1.6}
+.mu-por textarea{display:block;min-height:0;width:100%;background:transparent;border:0;border-bottom:1px dashed var(--linea);border-radius:0;padding:4px 0;font-size:16.5px;line-height:1.6;resize:none;overflow:hidden}
+@media(max-width:1000px){.mu-dos{grid-template-columns:minmax(0,1fr)}.mu-dos aside{position:static;order:-1}}
+@media(max-width:560px){.mu-c{grid-template-columns:56px minmax(0,1fr);gap:14px}.mu-c>img,.mu-sin{width:56px;height:56px}#muF{padding:18px}}
+/* Editar la línea */
+.ln-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.ln-bar button{all:unset;cursor:pointer;border-bottom:1px solid var(--linea)}.ln-bar button:focus-visible{outline:2px solid var(--titulo)}
+.ln-de-que{padding:8px 0 10px 16px;border-left:2px solid var(--linea);margin:8px 0 12px}.ln-de-que .lnk{display:block;text-align:left;margin:8px 0}
+
 /* Lo que le pedí: solo existe para Andrea */
 .pd-lista{max-width:900px}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 22px;align-items:center;padding:22px 0;border-bottom:1px dashed var(--linea)}
@@ -614,6 +638,7 @@ details.hoja[open]{padding-bottom:22px}
     <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><path d="M4 6.5l1.2 1.2L7 5.5M4 12l1.2 1.2L7 11M4.5 17.5h2"/></symbol>
     <symbol id="i-canasta" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.8 9a2 2 0 0 1-2 1.5H7.3a2 2 0 0 1-2-1.5zM8 10l3-5.5M16 10l-3-5.5M9.5 13.5v4M14.5 13.5v4"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="9" cy="14.5" r="1"/><circle cx="15" cy="14.5" r="1"/></symbol>
+    <symbol id="i-nota" viewBox="0 0 24 24"><circle cx="7" cy="17.5" r="2.8"/><circle cx="17" cy="15.5" r="2.8"/><path d="M9.8 17.5V6.5l10-2v11"/></symbol>
     <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></symbol>
     <symbol id="i-salir" viewBox="0 0 24 24"><path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M14 8l4 4-4 4M18 12H9"/></symbol>
     <symbol id="i-sobre" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
@@ -687,6 +712,7 @@ details.hoja[open]{padding-bottom:22px}
       <button class="tab" aria-label="Por decidir" title="Por decidir" data-p="pendientes"><svg class="svgi"><use href="#i-lista"/></svg><span class="tx">Por decidir</span></button>
       <button class="tab" aria-label="La casa" title="La casa" data-p="casa"><svg class="svgi"><use href="#i-canasta"/></svg><span class="tx">La casa</span></button>
       <button class="tab" aria-label="Nosotros" title="Nosotros" data-p="cartas"><svg class="svgi"><use href="#i-corazon"/></svg><span class="tx">Nosotros</span><i class="aviso-punto hide" id="cartaPunto"></i></button>
+      <button class="tab" aria-label="Música" title="Música" data-p="musica"><svg class="svgi"><use href="#i-nota"/></svg><span class="tx">Música</span></button>
       <button class="tab" aria-label="Bitácora" title="Bitácora" data-p="bitacora"><svg class="svgi"><use href="#i-libro"/></svg><span class="tx">Bitácora</span></button>
       <button class="tab" aria-label="Calendario" title="Calendario" data-p="calendario"><svg class="svgi"><use href="#i-cal"/></svg><span class="tx">Calendario</span></button>
     </nav>
@@ -708,7 +734,7 @@ details.hoja[open]{padding-bottom:22px}
         <div class="firma"><i></i>Andrea y Rafa</div>
         <div class="pres" id="presIni"></div>
         <h1 style="margin-top:22px">Lo que <span>construimos</span></h1>
-        <p class="bajada ital serif" style="font-size:clamp(20px,1.8vw,25px)">Eres mi casa, te amo chiquelique.</p>
+        <p class="bajada ital serif" style="font-size:clamp(20px,1.8vw,25px)">Fuiste mi casita, te amé mucho chiquelique.</p>
         <div id="avisoCarta"></div>
         <button class="btn" data-ir="depas">Ver los depas</button>
       </div>
@@ -909,13 +935,13 @@ details.hoja[open]{padding-bottom:22px}
     <div class="bsub" id="b-linea">
       <div class="ln-cifras"><div><b id="lnTer">–</b>días a terapia</div><div><b id="lnNum">–</b>momentos</div><div><b id="lnSi">–</b>peticiones sí</div></div>
       <div class="hoja" id="lnMarcoH">
-        <h3 id="lnTit"></h3><p class="suave">Más arriba, mejor. Toca un punto para leerlo.</p>
+        <div class="ln-cabeza"><div><h3 id="lnTit"></h3><p class="suave" id="lnSub"></p></div><div class="mu-bt" data-solo-mio><button class="btn chico" id="lnBtEd">Editar momento</button><button class="btn linea chico" id="lnBtAdd">Agregar</button></div></div>
         <div id="lnMarco"><div id="lnCaja"><svg id="lnSvg" role="group" aria-label="Línea del tiempo"></svg>
           <div class="ln-pie"><div class="ln-ets" id="lnEtLey"></div><div class="bt-ley"><span><i style="background:var(--t-bonito)"></i>Bonito</span><span><i style="background:var(--t-dificil)"></i>Difícil</span><span><i style="background:var(--t-acuerdo)"></i>Acuerdo</span><span><i style="background:var(--t-terapia)"></i>Terapia</span></div></div></div>
           <div class="vacio hide" id="lnVacia">Esta línea todavía está vacía.</div></div>
       </div>
       <div class="ln-dos">
-        <div class="hoja" id="lnDet"></div>
+        <div><div class="hoja" id="lnDet"></div><div class="hoja hide" id="lnEdita"><h3>Editar momento</h3></div></div>
         <div>
           <details class="hoja" id="lnAgregar"><summary>Anotar algo nuevo</summary>
             <form id="lnForm">
@@ -979,6 +1005,19 @@ details.hoja[open]{padding-bottom:22px}
           <div class="agregar"><input type="text" id="evNombre" placeholder="Fin de semana en Valle, 14–16 feb"><button class="btn" id="evAdd">Crear</button></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-musica">
+    <div class="cab"><div><h2>Música</h2><p>Las canciones que fueron importantes y por qué. Los dos pueden agregar y escribir su razón.</p></div></div>
+    <div class="mu-dos">
+      <div><p class="suave" id="muNum"></p><div id="muLista"></div></div>
+      <aside>
+        <div id="muRep"></div>
+        <p class="mu-todo hide" id="muTodo"><button class="lnk" id="muTodoBt">Escuchar completa</button><span id="muTodoTx"></span><a class="lnk" id="muAbrir" target="_blank" rel="noopener">Abrir</a></p>
+        <form class="hoja" id="muF"><label class="f"><span>Agregar canciones o la playlist</span><textarea id="muTx" rows="4" placeholder="Enlaces de Spotify o YouTube, uno por línea. También sirve: Canción - Artista"></textarea></label><button class="btn" id="muAdd">Agregar</button><p class="err" id="muErr" role="status"></p>
+          <details class="mu-ayuda"><summary>Traer toda la playlist de Spotify</summary><p>En la app de Spotify de la compu: abrir la playlist, hacer clic en una canción, Ctrl + A, Ctrl + C, y pegar aquí. También se puede pegar el enlace de la playlist para escucharla.</p></details></form>
+      </aside>
     </div>
   </section>
 
@@ -1224,7 +1263,7 @@ function deny(msg){$("#denyErr").textContent=msg;showGate("denyBox")}
 
 auth.onAuthStateChanged(async u=>{
   S.unsub.forEach(f=>f());S.unsub=[];
-  if(!u){if(S.uid){try{sessionStorage.removeItem("casa-llave-"+S.uid)}catch(e){}}LLAVE=null;S.uid=null;S.quien=null;S.lnRaw=[];S.ln=[];S.lnDe=null;S.lnEd=null;showGate("loginBox");return}
+  if(!u){if(S.uid){try{sessionStorage.removeItem("casa-llave-"+S.uid)}catch(e){}}LLAVE=null;S.uid=null;S.quien=null;S.lnRaw=[];S.ln=[];S.lnDe=null;S.lnEd=null;S.muEd=null;muSuena="";$("#muRep").innerHTML="";$("#muLista").innerHTML="";showGate("loginBox");return}
   S.uid=u.uid;
   try{
     const m=await ref.miembros.get();
@@ -1340,6 +1379,8 @@ function showPanel(p){
   $$("#tabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.p===p));
   if(location.hash!=="#"+p)history.replaceState(null,"","#"+p);
   if(p==="cartas")setTimeout(leido,50);
+  if(p==="musica"&&S.ln)pintarMusica();
+  if(innerWidth<=900)$("#tabs .tab.on")?.scrollIntoView({block:"nearest",inline:"nearest"});
   if(p==="mapa"&&map)setTimeout(()=>{map.invalidateSize();if(!map._ajustado){map._ajustado=1;verZona()}},30);
   scrollTo({top:0});
 }
@@ -2409,12 +2450,12 @@ async function renderLinea(){
   if(v!==lnV)return;S.ln=l;
   /* se abre en la línea propia; si está vacía y la otra no, en la otra */
   if(!S.lnDe)S.lnDe=!lnMoms(S.quien).length&&lnMoms(otro()).length?otro():S.quien;
-  pintarLinea();
+  pintarLinea();pintarMusica();
 }
 function pintarLinea(){
   const n=NOMBRE[S.lnDe],ms=lnMoms(),mio=lnMio();
   $$("#lnDe button").forEach(b=>b.classList.toggle("on",b.dataset.q===S.lnDe));
-  $("#lnTit").textContent=`Cómo se ha sentido ${n}`;
+  $("#lnTit").textContent=`Cómo se ha sentido ${n}`;$("#lnSub").textContent="Más arriba, mejor. Toca un punto para "+(mio?"leerlo o cambiarlo.":"leerlo.");$("#lnBtEd").classList.toggle("hide",!ms.length);
   if(!ms.some(m=>m.id===S.lnSel))S.lnSel=ms.length?ms.at(-1).id:null;
   const cita=S.ln.find(x=>x.v.clase==="cita"),d=cita&&cita.v.fecha?Math.round(diaN(cita.v.fecha)-diaN(hoyISO())):-1;
   $("#lnTer").textContent=d>0?d:d===0?"Hoy":"–";$("#lnNum").textContent=ms.length;
@@ -2440,7 +2481,7 @@ function acomodar(ls,W){
 }
 const lnCv=document.createElement("canvas").getContext("2d");
 function dibujarLinea(){
-  const svg=$("#lnSvg"),s=lnMoms(),ancho=$("#lnMarco").clientWidth;
+  const svg=$("#lnSvg"),s=lnMoms().map(x=>S.lnMom===x.id&&S.lnPrev?{...x,v:{...x.v,...S.lnPrev}}:x),ancho=$("#lnMarco").clientWidth;
   $("#lnCaja").classList.toggle("hide",!s.length);$("#lnVacia").classList.toggle("hide",!!s.length);
   if(!s.length){$("#lnEtLey").innerHTML="";return}
   if(!ancho)return;
@@ -2478,13 +2519,16 @@ function pintarMomento(){
   $("#lnDet").innerHTML=!e?`<p class="suave">Todavía no hay momentos aquí.</p>`:`<div class="bt-meta"><span>${esc(fechaLarga(e.v.fecha))}</span><span>${TIPOS_L[e.v.tipo]||""}</span></div><h3>${esc(e.v.titulo)}</h3>${e.v.texto?`<p>${esc(e.v.texto)}</p>`:""}
     ${(e.v.senti||[]).length?`<div class="ln-chips">${e.v.senti.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
     <div class="ln-nav"><button class="btn linea chico" data-paso="-1"${i?"":" disabled"}>Anterior</button><span class="suave">${i+1} de ${s.length}</span><button class="btn linea chico" data-paso="1"${i<s.length-1?"":" disabled"}>Siguiente</button></div>
-    ${lnMio()?`<div class="ln-nav izq"><button class="lnk" data-editar>Editar</button><button class="lnk" data-borrar>Borrar</button></div>`:""}`;
+    ${lnMio()?`<div class="ln-nav izq"><button class="btn chico" data-editar>Editar</button><button class="lnk" data-borrar>Borrar</button></div>`:""}`;
 }
-function lnElegir(id){S.lnSel=id;dibujarLinea();pintarMomento()}
+function lnElegir(id){
+  /* si se está editando otro momento, se pasa a editar este */
+  if(S.lnMom){if(id===S.lnMom||S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;S.lnSel=id;lnForm(S.ln.find(x=>x.id===id));return pintarMomento()}
+  S.lnSel=id;dibujarLinea();pintarMomento()}
 function pintarSenti(){
   const c={};lnMoms().forEach(e=>(e.v.senti||[]).forEach(x=>{x=String(x).trim().toLowerCase();if(x)c[x]=(c[x]||0)+1}));
   const k=Object.keys(c).sort((a,b)=>c[b]-c[a]),mx=c[k[0]]||1;
-  $("#lnBarras").innerHTML=k.length?`<p class="suave">${k.length} sentimientos distintos en ${lnMoms().length} momentos.</p>`+k.slice(0,20).map(x=>`<div class="ln-bar"><span>${esc(x)}</span><i style="width:${Math.max(4,100*c[x]/mx)}%"></i><em>${c[x]}</em></div>`).join(""):`<div class="vacio">Todavía no hay nada anotado.</div>`;
+  $("#lnBarras").innerHTML=k.length?`<p class="suave">${k.length} sentimientos distintos en ${lnMoms().length} momentos. Toca uno para ver ${lnMio()?"y cambiar ":""}sus momentos.</p>`+k.map(x=>`<div class="ln-bar"><span><button data-s="${esc(x)}" aria-expanded="${S.lnSen===x}">${esc(x)}</button></span><i style="width:${Math.max(4,100*c[x]/mx)}%"></i><em>${c[x]}</em></div>${S.lnSen===x?`<div class="ln-de-que">${lnMoms().filter(m=>(m.v.senti||[]).some(y=>String(y).trim().toLowerCase()===x)).map(m=>`<button class="lnk" data-mom="${esc(m.id)}">${esc(m.v.titulo)}</button>`).join("")}</div>`:""}`).join(""):`<div class="vacio">Todavía no hay nada anotado.</div>`;
 }
 const lnBots=id=>`<span class="ln-bots"><button class="lnk" data-ed="${esc(id)}">Editar</button><button class="px" data-quitar="${esc(id)}" aria-label="Quitar">×</button></span>`;
 const lnCampo=(x,campos)=>`<div class="ln-it" data-id="${esc(x.id)}"><div class="ln-ed">${campos}<div class="ln-nav izq"><button class="btn chico" data-ok>Guardar</button><button class="btn linea chico" data-no>Cancelar</button></div></div></div>`;
@@ -2504,12 +2548,15 @@ function pintarListas(){
     :`<div class="ln-it" data-id="${esc(q.id)}"><div class="ln-fila"><label class="ln-q${q.v.hecho?" ya":""}"><input type="checkbox" data-hecho${q.v.hecho?" checked":""}><span>${esc(q.v.texto)}<small class="${q.por==="rafa"?"cR":"cA"}">${NOMBRE[q.por]||""}</small></span></label>${q.por===S.quien?lnBots(q.id):""}</div></div>`).join("")||nada("Sin temas.");
 }
 function lnForm(e){
-  S.lnMom=e?e.id:null;const v=e?e.v:{fecha:hoyISO(),tipo:"dificil",nivel:3};
+  S.lnMom=e?e.id:null;S.lnPrev=null;S.lnSucio=false;const v=e?e.v:{fecha:hoyISO(),tipo:"dificil",nivel:3};
   $("#lFecha").value=v.fecha;$("#lTit").value=v.titulo||"";$("#lHito").value=v.hito||"";$("#lTexto").value=v.texto||"";$("#lSenti").value=(v.senti||[]).join(", ");
   $("#lNivel").value=e?lnNivel(v):3;$("#lNivelTx").textContent=$("#lNivel").value+" de 5";lnPonTipo(v.tipo);
-  $("#lnAgregar summary").textContent=e?"Editar momento":"Anotar algo nuevo";$("#lnAgregar").open=!!e;
-  if(e)$("#lnAgregar").scrollIntoView({behavior:"smooth",block:"center"});
+  /* el mismo formulario sirve para editar, en el lugar del momento, y para anotar */
+  $(e?"#lnEdita":"#lnAgregar").append($("#lnForm"));$("#lnEdita").classList.toggle("hide",!e);$("#lnDet").classList.toggle("hide",!!e);$("#lnAgregar").open=false;dibujarLinea();
 }
+const lnEditarSel=()=>{const x=lnMio()&&S.ln.find(y=>y.id===S.lnSel);if(!x)return;lnForm(x);$("#lnEdita").scrollIntoView({behavior:"smooth",block:"nearest"})};
+/* la curva se mueve mientras se cambia el nivel o el tipo */
+function lnVer(){S.lnSucio=true;if(S.lnMom){S.lnPrev={nivel:+$("#lNivel").value,tipo:S.lnTipo};dibujarLinea()}}
 function lnPonTipo(t){S.lnTipo=t;$$("#lTipos .pill").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
 
 /* Cargar un respaldo: lee la bitácora (.html o .json) y enseña cada entrada antes de subirla */
@@ -2529,7 +2576,7 @@ function leerRespaldo(tx){
     ...de(R.terapia,"t",v=>({clase:"terapia",orden:v.orden,texto:v.texto,hecho:!!v.hecho})),
     ...etapas.map((v,i)=>({id:`${q}-e-${i}`,v:{clase:"etapa",...v}})),...(cita?[{id:"cita",v:{clase:"cita",fecha:cita}}]:[])];
 }
-const CLASES_L={momento:"Momentos",pedi:"Lo que pidió",parte:"Su parte",terapia:"Para terapia",etapa:"Etapas",cita:"Próxima terapia"};
+const CLASES_L={momento:"Momentos",pedi:"Lo que pidió",parte:"Su parte",terapia:"Para terapia",etapa:"Etapas",cita:"Próxima terapia",cancion:"Canciones",playlist:"Playlist"};
 const lnTitulo=v=>v.titulo||v.nombre||v.texto||fechaLarga(v.fecha);
 let lnCarga=[];
 function abrirCarga(l){
@@ -2546,8 +2593,14 @@ function lineaEvents(){
   $("#lnDe").innerHTML=["andrea","rafa"].map(q=>`<button class="pill" data-q="${q}">${NOMBRE[q]}</button>`).join("");
   $("#lnDe").onclick=e=>{const b=e.target.closest("[data-q]");if(b){S.lnDe=b.dataset.q;S.lnSel=null;S.lnEd=null;lnForm();pintarLinea()}};
   $("#lTipos").innerHTML=Object.entries(TIPOS_L).map(([k,n])=>`<button type="button" class="pill" data-t="${k}"><i style="background:var(--t-${k})"></i>${n}</button>`).join("");
-  $("#lTipos").onclick=e=>{const b=e.target.closest("[data-t]");if(b)lnPonTipo(b.dataset.t)};
-  $("#lNivel").oninput=()=>$("#lNivelTx").textContent=$("#lNivel").value+" de 5";
+  $("#lTipos").onclick=e=>{const b=e.target.closest("[data-t]");if(b){lnPonTipo(b.dataset.t);lnVer()}};
+  $("#lNivel").oninput=()=>{$("#lNivelTx").textContent=$("#lNivel").value+" de 5";lnVer()};
+  $("#lnForm").addEventListener("input",()=>S.lnSucio=true);
+  $("#lnBtEd").onclick=lnEditarSel;
+  $("#lnBtAdd").onclick=()=>{if(S.lnMom){if(S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;lnForm()}$("#lnAgregar").open=true;$("#lnAgregar").scrollIntoView({behavior:"smooth",block:"nearest"});$("#lTit").focus({preventScroll:true})};
+  $("#lnBarras").onclick=e=>{const b=e.target.closest("[data-s]"),m=e.target.closest("[data-mom]");
+    if(b){S.lnSen=S.lnSen===b.dataset.s?null:b.dataset.s;pintarSenti()}
+    if(m){S.lnSel=m.dataset.mom;S.bitSeg="linea";pintarBitSeg();lnForm();pintarMomento();if(lnMio())lnEditarSel();else $("#lnDet").scrollIntoView({block:"nearest"})}};
   lnForm();
   $("#lnForm").onsubmit=async e=>{e.preventDefault();const titulo=$("#lTit").value.trim(),fecha=$("#lFecha").value;if(!titulo||!fecha)return;
     const viejo=S.ln.find(x=>x.id===S.lnMom),v={clase:"momento",orden:viejo?viejo.v.orden:Date.now(),fecha,titulo,texto:$("#lTexto").value.trim(),tipo:S.lnTipo,nivel:+$("#lNivel").value,hito:$("#lHito").value.trim(),
@@ -2559,7 +2612,7 @@ function lineaEvents(){
   $("#lnSvg").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&punto(e))e.preventDefault()});
   $("#lnDet").addEventListener("click",e=>{const s=lnMoms(),i=s.findIndex(x=>x.id===S.lnSel),p=e.target.closest("[data-paso]");
     if(p&&s[i+ +p.dataset.paso])lnElegir(s[i+ +p.dataset.paso].id);
-    if(e.target.matches("[data-editar]"))lnForm(s[i]);
+    if(e.target.matches("[data-editar]"))lnEditarSel();
     if(e.target.matches("[data-borrar]")&&confirm(`¿Borrar "${s[i].v.titulo}"? No se puede deshacer.`))refB.linea.doc(s[i].id).delete()});
   let w=0;new ResizeObserver(()=>{const n=$("#lnMarco").clientWidth;if(n&&n!==w){w=n;dibujarLinea()}}).observe($("#lnMarco"));
   document.fonts&&document.fonts.ready.then(dibujarLinea);
@@ -2590,6 +2643,94 @@ function lineaEvents(){
     catch(x){$("#lnCargaTx").textContent="No se pudo subir: "+x.message}finally{lnCuenta()}};
 }
 
+/* ---------- Música ----------
+   Las canciones importantes y por qué, de cada quien. Van cifradas junto con la línea.
+   El nombre y la portada salen de Spotify o YouTube a partir del enlace. */
+function leerEnlace(u){
+  let m=u.match(/open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|playlist|album|episode)\/(\w+)/)||u.match(/^spotify:(track|playlist|album|episode):(\w+)/);
+  if(m)return {clave:"sp-"+m[2],lista:m[1]==="playlist",url:`https://open.spotify.com/${m[1]}/${m[2]}`,marco:`https://open.spotify.com/embed/${m[1]}/${m[2]}`,alto:m[1]==="track"?152:420,sitio:"Spotify",info:"https://open.spotify.com/oembed?url="};
+  m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if(m)return {clave:"yt-"+m[1],lista:false,url:"https://www.youtube.com/watch?v="+m[1],marco:"https://www.youtube-nocookie.com/embed/"+m[1],alto:230,sitio:"YouTube",info:"https://www.youtube.com/oembed?format=json&url="};
+  m=u.match(/youtube\.com\/playlist\?(?:.*&)?list=([\w-]+)/);
+  if(m)return {clave:"yt-"+m[1],lista:true,url:"https://www.youtube.com/playlist?list="+m[1],marco:"https://www.youtube-nocookie.com/embed/videoseries?list="+m[1],alto:230,sitio:"YouTube",info:"https://www.youtube.com/oembed?format=json&url="};
+  return /^https:\/\/\S+$/.test(u)?{clave:"",lista:false,url:u,marco:"",sitio:"el enlace",info:""}:null;
+}
+async function datosEnlace(k){
+  if(!k.info)return {};
+  try{const r=await fetch(k.info+encodeURIComponent(k.url),{referrerPolicy:"no-referrer",signal:AbortSignal.timeout(9000)});if(!r.ok)return {};
+    const d=await r.json();return {titulo:d.title||"",artista:k.sitio==="YouTube"?String(d.author_name||"").replace(/ - Topic$/,""):"",foto:/^https:\/\//.test(d.thumbnail_url||"")?d.thumbnail_url:""}}
+  catch(e){return {}}
+}
+const canciones=()=>lnClase("cancion",null);
+const laPlaylist=()=>S.ln.find(x=>x.v.clase==="playlist");
+async function agregarMusica(tx){
+  const err=$("#muErr"),btn=$("#muAdd"),lineas=[...new Set(tx.split(/\n|\s+(?=https:\/\/)/).map(x=>x.trim()).filter(Boolean))];
+  if(!lineas.length||!LLAVE)return;
+  btn.disabled=true;err.textContent=lineas.length>1?`Buscando ${lineas.length} canciones…`:"Buscando…";
+  try{
+    const hay=new Set(canciones().map(x=>(leerEnlace(x.v.url||"")||{}).clave).filter(Boolean)),b=fdb.batch(),t=Date.now();let n=0,rep=0,sin=0,lista=null;
+    const nuevas=[];
+    for(const l of lineas){const k=leerEnlace(l);
+      if(k&&k.lista){lista=k;continue}
+      if(k&&k.clave){if(hay.has(k.clave)){rep++;continue}hay.add(k.clave)}
+      nuevas.push({l,k})}
+    /* de seis en seis para no saturar */
+    for(let i=0;i<nuevas.length;i+=6)await Promise.all(nuevas.slice(i,i+6).map(async x=>x.d=x.k?await datosEnlace(x.k):{}));
+    for(const {l,k,d} of nuevas){
+      const [a,...z]=k?[]:l.split(/\s+[-–—]\s+/);if(k&&!d.titulo)sin++;
+      b.set(refB.linea.doc(`${S.quien}-c-${t.toString(36)}-${n}`),{por:S.quien,creado:t,...await cifrar({clase:"cancion",orden:t+n,titulo:k?d.titulo||"Canción sin nombre":a,artista:k?d.artista||"":z.join(" - "),url:k?k.url:"",foto:d.foto||"",porque:{}})});n++}
+    if(lista){const d=await datosEnlace(lista),v=laPlaylist();b.set(refB.linea.doc("playlist"),{por:v?v.por:S.quien,creado:v?v.creado:t,...await cifrar({clase:"playlist",url:lista.url,titulo:d.titulo||"La playlist"})})}
+    await b.commit();$("#muTx").value="";
+    err.textContent=[n?`${n} ${n===1?"canción agregada":"canciones agregadas"}.`:"",lista?"La playlist ya está en el reproductor.":"",rep?`${rep} ya ${rep===1?"estaba":"estaban"}.`:"",sin?`${sin} sin nombre: se le pone con Editar.`:""].filter(Boolean).join(" ");
+    if(lista)tocar(lista);
+  }catch(x){err.textContent="No se pudo guardar: "+x.message}finally{btn.disabled=false}
+}
+/* un solo reproductor; no se conecta a Spotify o YouTube hasta abrir la pestaña */
+let muSuena="";
+function tocar(k){
+  if(!k||!k.marco)return;muSuena=k.clave;
+  $("#muRep").innerHTML=`<iframe src="${esc(k.marco)}" height="${k.alto}" title="Reproductor" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $$("#muLista .mu-c").forEach(c=>c.classList.toggle("on",c.dataset.k===k.clave));
+}
+function pintarMusica(){
+  const p=laPlaylist(),l=canciones(),yo=S.quien,el=otro();if(!yo)return;
+  $("#muTodo").classList.toggle("hide",!p);
+  if(p){$("#muTodoTx").textContent=p.v.titulo;$("#muAbrir").href=/^https:\/\//.test(p.v.url)?p.v.url:"#"}
+  $("#muNum").textContent=l.length?`${l.length} ${l.length===1?"canción":"canciones"}`:"";
+  if($("#p-musica").classList.contains("on")&&p&&!muSuena)tocar(leerEnlace(p.v.url));
+  /* no se vuelve a dibujar mientras alguien escribe */
+  if($("#muLista").contains(document.activeElement)&&document.activeElement.matches("input,textarea"))return;
+  $("#muLista").innerHTML=l.map(x=>{const v=x.v,k=leerEnlace(v.url||""),q=v.porque||{},c=k?k.clave:"";
+    const cab=S.muEd===x.id?`<div class="ln-ed"><input type="text" data-f="titulo" maxlength="160" value="${esc(v.titulo)}" aria-label="Canción" placeholder="Canción"><input type="text" data-f="artista" maxlength="120" value="${esc(v.artista||"")}" aria-label="Artista" placeholder="Artista"><input type="text" data-f="url" maxlength="400" value="${esc(v.url||"")}" aria-label="Enlace" placeholder="Enlace de Spotify o YouTube"><div class="ln-nav izq"><button class="btn chico" data-ok>Guardar</button><button class="btn linea chico" data-no>Cancelar</button><button class="lnk" data-borrar>Borrar canción</button></div></div>`
+      :`<div class="mu-cab"><div><h3>${esc(v.titulo)}</h3>${v.artista?`<p class="suave">${esc(v.artista)}</p>`:""}</div><div class="mu-bt">${k&&k.marco?`<button class="btn linea chico" data-tocar>Escuchar</button>`:k?`<a class="btn linea chico" href="${esc(k.url)}" target="_blank" rel="noopener">Abrir</a>`:""}<button class="lnk" data-ed>Editar</button></div></div>`;
+    return `<article class="mu-c${c&&c===muSuena?" on":""}" data-id="${esc(x.id)}" data-k="${esc(c)}">${v.foto?`<img src="${esc(v.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mu-sin"><svg class="svgi"><use href="#i-nota"/></svg></span>`}<div class="mu-tx">${cab}
+      <label class="mu-por"><small class="${yo==="rafa"?"cR":"cA"}">Por qué, según ${NOMBRE[yo]}</small><textarea data-porque rows="1" maxlength="3000" placeholder="Escribir por qué fue importante">${esc(q[yo]||"")}</textarea></label>
+      ${q[el]?`<div class="mu-por"><small class="${el==="rafa"?"cR":"cA"}">Por qué, según ${NOMBRE[el]}</small><p>${esc(q[el])}</p></div>`:""}</div></article>`}).join("")||`<div class="vacio">Todavía no hay canciones.</div>`;
+  $$("#muLista [data-porque]").forEach(muAlto);
+}
+const muAlto=t=>{t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+2+"px"};
+function musicaEvents(){
+  const L=$("#muLista"),de=e=>{const c=e.target.closest(".mu-c");return c&&S.ln.find(x=>x.id===c.dataset.id)};
+  $("#muF").onsubmit=e=>{e.preventDefault();agregarMusica($("#muTx").value)};
+  $("#muTodoBt").onclick=()=>{const p=laPlaylist();if(p)tocar(leerEnlace(p.v.url))};
+  /* el porqué se guarda solo al dejar de escribir */
+  const espera={};
+  const guardar=(id,tx)=>{clearTimeout(espera[id]);delete espera[id];const x=S.ln.find(y=>y.id===id);if(!x||((x.v.porque||{})[S.quien]||"")===tx)return;
+    x.v={...x.v,porque:{...(x.v.porque||{}),[S.quien]:tx}};lnGuardar(id,x.v,x)};
+  L.addEventListener("input",e=>{if(!e.target.matches("[data-porque]"))return;muAlto(e.target);const x=de(e),t=e.target;if(!x)return;clearTimeout(espera[x.id]);espera[x.id]=setTimeout(()=>guardar(x.id,t.value.trim()),900)});
+  L.addEventListener("change",e=>{const x=de(e);if(x&&e.target.matches("[data-porque]"))guardar(x.id,e.target.value.trim())});
+  L.addEventListener("focusout",()=>setTimeout(()=>{if(!S.muEd&&!L.contains(document.activeElement))pintarMusica()},300));
+  L.addEventListener("click",e=>{const x=de(e);if(!x)return;
+    if(e.target.closest("[data-tocar]")){tocar(leerEnlace(x.v.url));if(innerWidth<=1000)$("#muRep").scrollIntoView({behavior:"smooth",block:"center"});return}
+    if(e.target.closest("[data-ed]")){S.muEd=x.id;pintarMusica();const f=$("#muLista [data-f]");f&&f.focus();return}
+    if(e.target.closest("[data-no]")){S.muEd=null;return pintarMusica()}
+    if(e.target.closest("[data-ok]")){const v={...x.v};e.target.closest(".mu-c").querySelectorAll("[data-f]").forEach(i=>v[i.dataset.f]=i.value.trim());if(!v.titulo)return;
+      const k=v.url?leerEnlace(v.url):null;if(v.url&&!k)return alert("Ese enlace no se reconoce.");
+      S.muEd=null;if(v.url!==x.v.url){v.foto="";if(k)return datosEnlace(k).then(d=>lnGuardar(x.id,{...v,url:k.url,foto:d.foto||"",artista:v.artista||d.artista||""},x))}
+      return lnGuardar(x.id,v,x)}
+    if(e.target.closest("[data-borrar]")&&confirm(`¿Borrar "${x.v.titulo}" con lo que escribieron los dos?`)){S.muEd=null;refB.linea.doc(x.id).delete()}});
+}
+
 /* ---------- Bajar la información ----------
    Cualquiera de los dos baja todo lo compartido, ya descifrado: una página para leer o un respaldo .json.
    Las cartitas que todavía no ha abierto salen sin texto. */
@@ -2609,6 +2750,7 @@ function paginaParaLeer(D){
     +sec(`Lo que pidió ${NOMBRE[q]}`,L("pedi",q).map(x=>it((x.v.checks||[]).map(c=>`${c.fecha}: ${mk[c.estado]||c.estado}`).join(" · "),x.v.nombre)))
     +sec(`La parte de ${NOMBRE[q]}`,L("parte",q).map(x=>it("",x.v.titulo,x.v.texto)))).join("")
     +sec("Para terapia",L("terapia").map(x=>it(`${NOMBRE[x.por]}${x.v.hecho?" · hablado":""}`,"",x.v.texto)))
+    +sec("Música",[...L("playlist").map(x=>it("Playlist",x.v.titulo,x.v.url)),...L("cancion").map(x=>it(x.v.artista||"",x.v.titulo,[...["andrea","rafa"].filter(q=>(x.v.porque||{})[q]).map(q=>`${NOMBRE[q]}: ${x.v.porque[q]}`),x.v.url].filter(Boolean).join("\n\n")))])
     +sec("Momentos y acuerdos",[...D.momentos].sort((a,b)=>a.v.fecha.localeCompare(b.v.fecha)).map(x=>it(`${fechaLarga(x.v.fecha)} · ${(TIPOS_M[x.v.tipo]||[""])[0]}`,"",x.v.texto)))
     +sec("Gastos compartidos",D.gastos.map(x=>it(`${ev[x.v.evento]||"Día a día"} · ${x.v.tipo==="transferencia"?"pasó":"pagó"} ${NOMBRE[x.v.pago]||""}`,x.v.concepto,[hayMonto(x.v)?mxc(x.v.monto):"Por confirmar",x.v.nota].filter(Boolean).join(" · "))))
     +sec("Diario",D.diario.map(x=>it(`${fechaLarga(x.fecha)} · ${NOMBRE[x.de]}${x.v.animo?" · "+x.v.animo:""}`,"",x.v.texto)))
@@ -2715,7 +2857,7 @@ function bootUI(){
   const opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
   ["luz","elevador","cajon","mascotas","balcon","cocina"].forEach(k=>$("#dForm").elements[k].innerHTML=opt(SINO));
   $("#dForm").elements.estado.innerHTML=opt(ESTADOS);
-  bindInputs();pptoEvents();escEvents();escEventsA();cartaEvents();presEvents();llaveEvents();chatEvents();diarioEvents();notiEvents();deseoEvents();listEvents();calEvents();buildMap();lugaresEvents();bitEvents();lineaEvents();bajarEvents();renderLinea();
+  bindInputs();pptoEvents();escEvents();escEventsA();cartaEvents();presEvents();llaveEvents();chatEvents();diarioEvents();notiEvents();deseoEvents();listEvents();calEvents();buildMap();lugaresEvents();bitEvents();lineaEvents();musicaEvents();bajarEvents();renderLinea();
   $("#rentRange").addEventListener("input",ev=>{rentaSim=+ev.target.value;renderCalc()});
   $("#tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)showPanel(t.dataset.p)});
   addEventListener("hashchange",()=>showPanel(location.hash.slice(1)));
