@@ -445,7 +445,6 @@ dialog h3{font-size:27px;font-weight:400;margin-bottom:16px}
 .bt-ley{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--tinta2)}
 .bt-ley i,.bt-tipos .pill i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
 .bt-tipos .pill.on i{box-shadow:0 0 0 2px var(--papel)}
-#btFecha{align-self:flex-start;width:auto}
 .bt-mes{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;color:var(--titulo);margin:0 0 18px}
 .bt-mes:not(:first-child){margin-top:44px}
 .bt-linea{list-style:none;border-left:1px solid var(--linea);margin-left:5px}
@@ -489,7 +488,6 @@ dialog h3{font-size:27px;font-weight:400;margin-bottom:16px}
 .bsub{display:none}.bsub.on{display:block}
 .bt-g .money:before{left:0}.bt-g .money input{padding-left:14px}
 .bt-g .money:has(input:placeholder-shown):before{display:none}
-@media(max-width:420px){.bt-largo{display:none}}
 .bt-cargar{margin:-8px 0 26px;font-size:14.6px;color:var(--suave)}
 .bt-cargar .err{display:block;margin-top:4px}
 
@@ -504,7 +502,7 @@ dialog h3{font-size:27px;font-weight:400;margin-bottom:16px}
 
 /* La línea */
 .ln-de{margin:-6px 0 22px}
-#p-bitacora:has(#b-momentos.on,#b-cuentas.on,#b-temas.on) .ln-de{display:none}
+#p-bitacora:has(#b-cuentas.on,#b-temas.on) .ln-de{display:none}
 .ln-cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--top);color:var(--ontop2);border-radius:22px;padding:14px;margin-bottom:18px;font-size:14px;line-height:1.4}
 .ln-cifras div{background:var(--top2);border-radius:14px;padding:12px 14px}
 .ln-cifras b{display:block;font-size:25px;font-weight:600;color:var(--ontop);line-height:1.2}
@@ -557,7 +555,6 @@ details.hoja[open]{padding-bottom:22px}
 .ln-dlg .dpie{position:sticky;bottom:0;background:var(--hoja);padding:14px 0;margin:10px 0 -26px}
 @media(max-width:560px){
   #p-bitacora .hoja,.ln-dlg{padding:18px}#p-bitacora details.hoja{padding:0 18px}#p-bitacora details.hoja[open]{padding-bottom:18px}
-  #btSeg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;border-left:0;border-right:0;border-radius:0}#btSeg button{padding:8px 14px;white-space:nowrap;flex:none}
   .ln-cifras{gap:8px;padding:10px;font-size:12.5px}.ln-cifras div{padding:10px}.ln-cifras b{font-size:21px}
   .ln-et{grid-template-columns:136px minmax(0,1fr) auto}
 }
@@ -711,6 +708,11 @@ details.hoja[open]{padding-bottom:22px}
       <button class="tab" aria-label="Inicio" title="Inicio" data-p="inicio"><svg class="svgi"><use href="#i-casa"/></svg><span class="tx">Inicio</span><i class="aviso-punto hide" id="cartaPunto"></i></button>
       <button class="tab" aria-label="Música" title="Música" data-p="musica"><svg class="svgi"><use href="#i-nota"/></svg><span class="tx">Música</span></button>
       <button class="tab" aria-label="Bitácora" title="Bitácora" data-p="bitacora"><svg class="svgi"><use href="#i-libro"/></svg><span class="tx">Bitácora</span></button>
+      <button class="tab" aria-label="Sentir" title="Sentir" data-p="sentir"><svg class="svgi"><use href="#i-corazon"/></svg><span class="tx">Sentir</span></button>
+      <button class="tab" aria-label="Pedir" title="Pedir" data-p="pedir"><svg class="svgi"><use href="#i-lista"/></svg><span class="tx">Pedir</span></button>
+      <button class="tab" aria-label="Su parte" title="Su parte" data-p="suparte"><svg class="svgi"><use href="#i-hoja"/></svg><span class="tx">Su parte</span></button>
+      <button class="tab" aria-label="Terapia" title="Terapia" data-p="terapia"><svg class="svgi"><use href="#i-planta"/></svg><span class="tx">Terapia</span></button>
+      <button class="tab" aria-label="Gastos compartidos" title="Gastos compartidos" data-p="compartidos"><svg class="svgi"><use href="#i-monedas"/></svg><span class="tx">Gastos compartidos</span></button>
     </nav>
     <div class="pie">
       <div class="fila estado pres" id="presPie"></div>
@@ -921,10 +923,7 @@ details.hoja[open]{padding-bottom:22px}
 
   <!-- Bitácora -->
   <section class="panel" id="p-bitacora">
-    <div class="cab"><div><h2>Bitácora</h2><p>Los dos leen todo y cada quien edita lo suyo. Se guarda cifrado con su frase.</p></div></div>
-    <div class="seg" id="btSeg"><button data-b="linea">Línea</button><button data-b="senti">Sentir</button><button data-b="pedi">Pedir</button><button data-b="parte">Su parte</button><button data-b="temas">Terapia</button><button data-b="momentos">Momentos<span class="bt-largo"> y acuerdos</span></button><button data-b="cuentas">Gastos compartidos</button></div>
-    <div class="bt-cargar hide" id="btCargarBox"><button class="lnk" id="btCargar">Cargar entradas iniciales desde un archivo</button><input type="file" id="btArchivo" accept=".json,application/json" hidden><span class="err" id="btCargarErr"></span></div>
-
+    <div class="cab"><div><h2 id="btH"></h2><p id="btP"></p></div></div>
     <div class="frases ln-de" id="lnDe" role="group" aria-label="De quién"></div>
     <div class="bsub" id="b-linea">
       <div class="ln-cifras"><div><b id="lnTer">–</b>días a terapia</div><div><b id="lnNum">–</b>momentos</div><div><b id="lnSi">–</b>peticiones sí</div></div>
@@ -954,25 +953,13 @@ details.hoja[open]{padding-bottom:22px}
         </div>
       </div>
     </div>
-    <div class="bsub ln-col" id="b-senti"><h3>Lo que más se repite</h3><div id="lnBarras"></div></div>
-    <div class="bsub ln-col" id="b-pedi"><h3>Lo que pidió</h3><p class="suave">Una marca por semana. Los puntos son las últimas ocho.</p><div id="lnPedi"></div><form class="agregar" id="lnPediF" data-solo-mio><input type="text" maxlength="120" placeholder="Agregar petición" aria-label="Agregar petición"><button class="btn">Agregar</button></form></div>
-    <div class="bsub ln-col" id="b-parte"><h3>Su parte</h3><p class="suave">Con honestidad y sin castigarse.</p><div id="lnParte"></div><form class="agregar" id="lnParteF" data-solo-mio><input type="text" maxlength="200" placeholder="Agregar algo" aria-label="Agregar algo"><button class="btn">Agregar</button></form></div>
-    <div class="bsub ln-col" id="b-temas"><h3>Para terapia</h3><p class="suave">Temas y preguntas de los dos.</p><div id="lnTemas"></div><form class="agregar" id="lnTemasF"><input type="text" maxlength="300" placeholder="Agregar tema o pregunta" aria-label="Agregar tema"><button class="btn">Agregar</button></form></div>
-
-    <div class="bsub" id="b-momentos">
-      <div class="bt-dos">
-        <div class="hoja escribir">
-          <h4>Agregar</h4>
-          <input type="date" id="btFecha" aria-label="Fecha">
-          <div class="frases bt-tipos" id="btTipos"></div>
-          <textarea id="btTexto" rows="4" placeholder="Qué pasó o qué acordamos"></textarea>
-          <button class="btn" id="btAdd">Guardar</button>
-        </div>
-        <div id="btLinea"></div>
-      </div>
-    </div>
+    <div class="bsub ln-col" id="b-senti"><div id="lnBarras"></div></div>
+    <div class="bsub ln-col" id="b-pedi"><div id="lnPedi"></div><form class="agregar" id="lnPediF" data-solo-mio><input type="text" maxlength="120" placeholder="Agregar petición" aria-label="Agregar petición"><button class="btn">Agregar</button></form></div>
+    <div class="bsub ln-col" id="b-parte"><div id="lnParte"></div><form class="agregar" id="lnParteF" data-solo-mio><input type="text" maxlength="200" placeholder="Agregar algo" aria-label="Agregar algo"><button class="btn">Agregar</button></form></div>
+    <div class="bsub ln-col" id="b-temas"><div id="lnTemas"></div><form class="agregar" id="lnTemasF"><input type="text" maxlength="300" placeholder="Agregar tema o pregunta" aria-label="Agregar tema"><button class="btn">Agregar</button></form></div>
 
     <div class="bsub" id="b-cuentas">
+      <div class="bt-cargar hide" id="btCargarBox"><button class="lnk" id="btCargar">Cargar gastos iniciales desde un archivo</button><input type="file" id="btArchivo" accept=".json,application/json" hidden><span class="err" id="btCargarErr"></span></div>
       <div class="bt-prop">
         <span>Se reparte según lo que gana cada quien</span>
         <label class="cA">Andrea <input type="number" id="btPropA" min="0" max="100" step="0.01" inputmode="decimal">%</label>
@@ -1367,11 +1354,17 @@ function listen(){
 }
 
 /* ---------- Pestañas ---------- */
+/* estos apartados comparten panel: cada uno enseña su parte de la bitácora */
+const PARTES={bitacora:["linea","Bitácora","Los dos leen todo y cada quien edita lo suyo. Se guarda cifrado con su frase."],
+  sentir:["senti","Sentir","Los sentimientos que más se repiten."],pedir:["pedi","Pedir","Una marca por semana. Los puntos son las últimas ocho."],
+  suparte:["parte","Su parte","Con honestidad y sin castigarse."],terapia:["temas","Terapia","Temas y preguntas de los dos."],
+  compartidos:["cuentas","Gastos compartidos","Lo que ha pagado cada quien y cómo van las cuentas."]};
 function showPanel(p){
-  if(!document.getElementById("p-"+p))p="inicio";
+  const parte=PARTES[p],ap=p;if(parte){S.bitSeg=parte[0];$("#btH").textContent=parte[1];$("#btP").textContent=parte[2];pintarBitSeg();p="bitacora"}
+  if(!document.getElementById("p-"+p))p="inicio";const t=parte?ap:p;
   $$(".panel").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
-  $$("#tabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.p===p||t.dataset.p==="inicio"&&!$(`#tabs [data-p="${p}"]`)));
-  if(location.hash!=="#"+p)history.replaceState(null,"","#"+p);
+  $$("#tabs .tab").forEach(x=>x.classList.toggle("on",x.dataset.p===t||x.dataset.p==="inicio"&&!$(`#tabs [data-p="${t}"]`)));
+  if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);
   if(p==="cartas")setTimeout(leido,50);
   if(p==="musica"&&S.ln)pintarMusica();
   if(innerWidth<=900)$("#tabs .tab.on")?.scrollIntoView({block:"nearest",inline:"nearest"});
@@ -2194,18 +2187,17 @@ const refB={
   conf:fdb.collection("casa").doc("bitacora")
 };
 const TIPOS_M={bonito:["Momento bonito","--t-bonito"],dificil:["Momento difícil","--t-dificil"],acuerdo:["Acuerdo","--t-acuerdo"],terapia:["Terapia","--t-terapia"]};
-Object.assign(S,{bitSeg:"linea",bitTipo:"bonito",bitM:[],bitG:[],bitConf:{}});
+Object.assign(S,{bitSeg:"linea",bitG:[],bitConf:{}});
 const mxc=n=>{n=Math.round((+n||0)*100)/100;return "$"+n.toLocaleString("es-MX",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
 const pctTx=n=>(+n).toLocaleString("es-MX",{maximumFractionDigits:2})+"%";
-const mesLargo=m=>{const s=new Date(m+"-01T12:00").toLocaleDateString("es-MX",{month:"long",year:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1)};
-const diaCorto=f=>new Date(f+"T12:00").toLocaleDateString("es-MX",{weekday:"short",day:"numeric"});
 const hayMonto=g=>g.monto!==null&&g.monto!==undefined&&g.monto!==""&&!isNaN(+g.monto);
 /* si nadie ha escrito la proporción, se usa la de los sueldos en Gastos */
 function propA(){const p=S.bitConf.propA;if(p!==undefined&&p!==null&&p!=="")return +p;const sh=shares();return sh.sinDatos?50:Math.round(sh.a*10000)/100}
 
 function listenBit(){
   const meta={includeMetadataChanges:true},pw=s=>{if(s.metadata)setSync(!s.metadata.hasPendingWrites)};
-  S.unsub.push(refB.momentos.onSnapshot(meta,s=>{pw(s);S.bitMraw=s.docs.map(d=>({id:d.id,...d.data()}));renderMomentos()}));
+  /* "Momentos y acuerdos" ya no tiene apartado; lo que se haya escrito ahí sigue en la nube y sale al bajar la información */
+  S.unsub.push(refB.momentos.onSnapshot(meta,s=>{pw(s);S.bitMraw=s.docs.map(d=>({id:d.id,...d.data()}))}));
   S.unsub.push(refB.cuentas.onSnapshot(meta,s=>{pw(s);S.bitGraw=s.docs.map(d=>({id:d.id,...d.data()}));renderCuentas();avisoCuenta()}));
   S.unsub.push(refB.conf.onSnapshot(meta,async s=>{pw(s);const d=s.data()||{};
     S.bitConf=(d.privado&&LLAVE?await descifrar(d.privado):null)||{};renderCuentas();
@@ -2226,21 +2218,6 @@ async function sembrarBit(I){
     S.bitConf=conf;b.set(refB.conf,{sembrado:true,privado:await cifrar(conf)},{merge:true});
     await b.commit();S.bitSembrado=true;
   }catch(e){console.warn("bitácora",e);throw e}finally{S.bitSembrando=false}
-}
-
-let momV=0;
-async function renderMomentos(){
-  if(!S.booted||!LLAVE)return;const v=++momV;
-  const ents=(await Promise.all((S.bitMraw||[]).map(async e=>({id:e.id,creado:e.creado||0,v:await descifrar(e)})))).filter(e=>e.v);
-  if(v!==momV)return;
-  ents.sort((a,b)=>(b.v.fecha||"").localeCompare(a.v.fecha||"")||b.creado-a.creado);S.bitM=ents;
-  let mes="",h="";
-  ents.forEach(e=>{const m=(e.v.fecha||"").slice(0,7);
-    if(m!==mes){if(mes)h+="</ol>";mes=m;h+=`<h4 class="bt-mes">${mesLargo(m)}</h4><ol class="bt-linea">`}
-    const t=TIPOS_M[e.v.tipo]||TIPOS_M.bonito;
-    h+=`<li class="bt-m" data-id="${e.id}"><i style="background:var(${t[1]})"></i><div><div class="bt-meta"><span>${esc(diaCorto(e.v.fecha))}</span><span>${t[0]}</span></div><p>${esc(e.v.texto)}</p></div><button class="x" aria-label="Borrar">×</button></li>`});
-  if(mes)h+="</ol>";
-  $("#btLinea").innerHTML=h||`<div class="vacio">Todavía no hay nada aquí. Lo primero que pase o acuerden, va aquí.</div>`;
 }
 
 /* lo que pagó cada quien: sus gastos, más lo que le pasó al otro, menos lo que recibió */
@@ -2327,7 +2304,7 @@ function pintarAnotar(){
   $("#anRep").innerHTML=Object.entries(REPARTOS).map(([k,n])=>`<button type="button" class="pill${S.anRep===k?" on":""}" data-r="${k}">${k==="otro"?"Era de "+otroN:n}</button>`).join("");
   $("#anAyuda").textContent=S.anRep==="prop"?`Andrea ${pctTx(propA())} · Rafa ${pctTx(Math.round((100-propA())*100)/100)}`:S.anRep==="otro"?`${otroN} le debe todo a ${NOMBRE[S.anPago]}`:"";
 }
-function verCuentas(){S.bitSeg="cuentas";pintarBitSeg();showPanel("bitacora")}
+function verCuentas(){showPanel("compartidos")}
 function cuentasEvents(){
   $("#anPago").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){S.anPago=b.dataset.q;pintarAnotar()}});
   $("#anRep").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){S.anRep=b.dataset.r;pintarAnotar()}});
@@ -2346,7 +2323,7 @@ function cuentasEvents(){
       if(!confirm(`¿${NOMBRE[de]} ya le pasó ${mxc(Math.abs(d))} a ${NOMBRE[a]}? Queda anotado y la cuenta vuelve a cero.`))return;
       cifrar({evento:"diario",concepto:"Saldamos cuentas",monto:Math.abs(d),pago:de,tipo:"transferencia",nota:""}).then(c=>refB.cuentas.doc().set({por:S.quien,creado:Date.now(),...c}))}});
   /* atajos: #anotar abre el anotar rápido, #saldo las cuentas (los usa el ícono del celular) */
-  const porHash=h=>{if(h==="#anotar"){setTimeout(abrirAnotar,250);return true}if(h==="#saldo"){S.bitSeg="cuentas";pintarBitSeg();history.replaceState(null,"","#bitacora");return true}};
+  const porHash=h=>{if(h==="#anotar"){setTimeout(abrirAnotar,250);return true}if(h==="#saldo"){history.replaceState(null,"","#compartidos");return true}};
   porHash(location.hash);
   addEventListener("hashchange",e=>{const h=new URL(e.newURL).hash;if(h==="#saldo"){verCuentas()}else if(h==="#anotar")abrirAnotar()});
 }
@@ -2365,20 +2342,10 @@ async function editarGasto(id,cambio){
   const nv={...g.v,...cambio};g.v=nv;refB.cuentas.doc(id).update(await cifrar(nv));
 }
 function pintarBitSeg(){
-  $$("#btSeg button").forEach(b=>b.classList.toggle("on",b.dataset.b===S.bitSeg));
   $$("#p-bitacora .bsub").forEach(x=>x.classList.toggle("on",x.id==="b-"+S.bitSeg));
-  $("#btSeg .on")?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
 function bitEvents(){
-  $("#btSeg").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){S.bitSeg=b.dataset.b;pintarBitSeg()}});
   /* momentos */
-  $("#btFecha").value=hoyISO();
-  $("#btTipos").innerHTML=Object.entries(TIPOS_M).map(([k,[n,c]])=>`<button class="pill${k===S.bitTipo?" on":""}" data-t="${k}"><i style="background:var(${c})"></i>${n}</button>`).join("");
-  $("#btTipos").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;S.bitTipo=b.dataset.t;$$("#btTipos .pill").forEach(x=>x.classList.toggle("on",x===b))});
-  $("#btAdd").onclick=async()=>{const texto=$("#btTexto").value.trim(),fecha=$("#btFecha").value;if(!texto||!fecha||!LLAVE)return;
-    $("#btTexto").value="";refB.momentos.doc().set({por:S.quien,creado:Date.now(),...await cifrar({fecha,tipo:S.bitTipo,texto})})};
-  $("#btLinea").addEventListener("click",e=>{const li=e.target.closest(".bt-m");if(!li||!e.target.matches(".x"))return;
-    const m=S.bitM.find(x=>x.id===li.dataset.id);if(m&&confirm(`¿Borrar "${m.v.texto.slice(0,60)}${m.v.texto.length>60?"…":""}"?`))refB.momentos.doc(m.id).delete()});
   /* gastos compartidos */
   $("#btPropA").addEventListener("change",e=>{let p=Math.round(+e.target.value*100)/100;if(isNaN(p))return;p=Math.min(100,Math.max(0,p));guardarConfB({propA:p});renderCuentas()});
   $("#gPago").value=S.quien;
@@ -2396,9 +2363,9 @@ function bitEvents(){
   $("#btArchivo").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
     const err=$("#btCargarErr");err.textContent="";
     let I;try{I=JSON.parse(await f.text())}catch(x){return err.textContent="Ese archivo no se pudo leer. Elige bitacora-inicial.json."}
-    const nM=(I.momentos||[]).length,nG=(I.eventos||[]).reduce((s,x)=>s+(x.gastos||[]).length,0);
-    if(!nM&&!nG)return err.textContent="Ese archivo no trae entradas de la bitácora.";
-    if(!confirm(`Se van a subir cifrados ${nM} momentos y ${nG} gastos. Esto se hace una sola vez. ¿Seguir?`))return;
+    I.momentos=[];const nG=(I.eventos||[]).reduce((s,x)=>s+(x.gastos||[]).length,0);
+    if(!nG)return err.textContent="Ese archivo no trae gastos.";
+    if(!confirm(`Se van a subir cifrados ${nG} gastos. Esto se hace una sola vez. ¿Seguir?`))return;
     try{await sembrarBit(I);$("#btCargarBox").classList.add("hide")}catch(x){err.textContent="No se pudo subir: "+x.message}});
   const ev=$("#btEventos");
   ev.addEventListener("click",e=>{
@@ -2413,7 +2380,7 @@ function bitEvents(){
     if(g&&val!==(g.v[t.dataset.campo]||"")&&(val||t.dataset.campo==="nota"))editarGasto(g.id,{[t.dataset.campo]:val});
     setTimeout(()=>{if(!document.activeElement.closest("#btEventos"))renderCuentas()},0)});
   cuentasEvents();
-  pintarBitSeg();renderMomentos();renderCuentas();
+  pintarBitSeg();renderCuentas();
 }
 
 /* ---------- La línea ----------
@@ -2593,7 +2560,8 @@ function leerRespaldo(tx){
   }else R=JSON.parse(tx);
   if(Array.isArray(R.linea))return R.linea.filter(x=>x.por===S.quien&&x.v&&x.v.clase).map(x=>({id:x.id,v:x.v}));
   if(!R.registro)throw 0;
-  const q=S.quien,de=(o,k,f)=>Object.entries(o||{}).map(([id,v])=>({id:`${q}-${k}-${id}`,v:f(v)}));
+  if(R._info){etapas=(R._info.etapas||[]).map(e=>({desde:e.inicio,nombre:e.nombre}));cita=R._info.proxima_terapia||null}
+  const q=S.quien,de=(o,k,f)=>(Array.isArray(o)?o.map((v,i)=>[v.id||i,v]):Object.entries(o||{})).map(([id,v])=>({id:`${q}-${k}-${id}`,v:f(v)}));
   return [...de(R.registro,"m",v=>({clase:"momento",orden:v.creado||0,fecha:v.fecha,titulo:v.titulo||"",texto:v.texto||"",tipo:v.tipo,nivel:v.nivel,senti:v.senti||[],hito:v.hito||""})).sort((a,b)=>a.v.fecha.localeCompare(b.v.fecha)),
     ...de(R.peticiones,"p",v=>({clase:"pedi",orden:v.orden,nombre:v.nombre,checks:v.checks||[]})),
     ...de(R.yo,"y",v=>({clase:"parte",orden:v.orden,titulo:v.titulo,texto:v.texto||""})),
@@ -2624,7 +2592,7 @@ function lineaEvents(){
   $("#lnBtAdd").onclick=()=>{if(S.lnMom){if(S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;lnForm()}$("#lnAgregar").open=true;$("#lnAgregar").scrollIntoView({behavior:"smooth",block:"nearest"});$("#lTit").focus({preventScroll:true})};
   $("#lnBarras").onclick=e=>{const b=e.target.closest("[data-s]"),m=e.target.closest("[data-mom]");
     if(b){S.lnSen=S.lnSen===b.dataset.s?null:b.dataset.s;pintarSenti()}
-    if(m){S.lnSel=m.dataset.mom;S.bitSeg="linea";pintarBitSeg();lnForm();pintarMomento();if(lnMia(S.ln.find(x=>x.id===S.lnSel)))lnEditarSel();else $("#lnDet").scrollIntoView({block:"nearest"})}};
+    if(m){S.lnSel=m.dataset.mom;showPanel("bitacora");lnForm();pintarMomento();if(lnMia(S.ln.find(x=>x.id===S.lnSel)))lnEditarSel();else $("#lnDet").scrollIntoView({block:"nearest"})}};
   lnForm();
   $("#lnForm").onsubmit=async e=>{e.preventDefault();const titulo=$("#lTit").value.trim(),fecha=$("#lFecha").value;if(!titulo||!fecha)return;
     const viejo=S.ln.find(x=>x.id===S.lnMom),v={clase:"momento",orden:viejo?viejo.v.orden:Date.now(),fecha,titulo,texto:$("#lTexto").value.trim(),tipo:S.lnTipo,nivel:+$("#lNivel").value,hito:$("#lHito").value.trim(),
