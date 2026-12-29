@@ -582,6 +582,7 @@ details.hoja[open]{padding-bottom:22px}
 @media(max-width:1000px){.mu-dos{grid-template-columns:minmax(0,1fr)}.mu-dos aside{position:static;order:-1}}
 @media(max-width:560px){.mu-c{grid-template-columns:56px minmax(0,1fr);gap:14px}.mu-c>img,.mu-sin{width:56px;height:56px}#muF{padding:18px}}
 /* Editar la línea */
+.ln-una{stroke-width:1.4;opacity:.6}.ln-junta{stroke-width:3.4;opacity:1;stroke-linejoin:round}.bt-ley i.ln-ley-j{width:20px;height:4px;border-radius:2px;background:var(--tinta)}
 .ln-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
 .ln-bar button{all:unset;cursor:pointer;border-bottom:1px solid var(--linea)}.ln-bar button:focus-visible{outline:2px solid var(--titulo)}
 .ln-de-que{padding:8px 0 10px 16px;border-left:2px solid var(--linea);margin:8px 0 12px}.ln-de-que .lnk{display:block;text-align:left;margin:8px 0}
@@ -937,7 +938,7 @@ details.hoja[open]{padding-bottom:22px}
       <div class="hoja" id="lnMarcoH">
         <div class="ln-cabeza"><div><h3 id="lnTit"></h3><p class="suave" id="lnSub"></p></div><div class="mu-bt" data-solo-mio><button class="btn chico" id="lnBtEd">Editar momento</button><button class="btn linea chico" id="lnBtAdd">Agregar</button></div></div>
         <div id="lnMarco"><div id="lnCaja"><svg id="lnSvg" role="group" aria-label="Línea del tiempo"></svg>
-          <div class="ln-pie"><div class="ln-ets" id="lnEtLey"></div><div class="bt-ley"><span><i style="background:var(--t-bonito)"></i>Bonito</span><span><i style="background:var(--t-dificil)"></i>Difícil</span><span><i style="background:var(--t-acuerdo)"></i>Acuerdo</span><span><i style="background:var(--t-terapia)"></i>Terapia</span></div></div></div>
+          <div class="ln-pie"><div class="ln-ets" id="lnEtLey"></div><div class="bt-ley hide" id="lnLeyD"><span><i style="background:var(--andrea)"></i>Andrea</span><span><i style="background:var(--rafa)"></i>Rafa</span><span><i class="ln-ley-j"></i>Los dos</span></div><div class="bt-ley" id="lnLeyT"><span><i style="background:var(--t-bonito)"></i>Bonito</span><span><i style="background:var(--t-dificil)"></i>Difícil</span><span><i style="background:var(--t-acuerdo)"></i>Acuerdo</span><span><i style="background:var(--t-terapia)"></i>Terapia</span></div></div></div>
           <div class="vacio hide" id="lnVacia">Esta línea todavía está vacía.</div></div>
       </div>
       <div class="ln-dos">
@@ -1011,7 +1012,7 @@ details.hoja[open]{padding-bottom:22px}
   <section class="panel" id="p-musica">
     <div class="cab"><div><h2>Música</h2><p>Las canciones que fueron importantes y por qué. Los dos pueden agregar y escribir su razón.</p></div></div>
     <div class="mu-dos">
-      <div><p class="suave" id="muNum"></p><div id="muLista"></div></div>
+      <div><div class="mu-cab"><p class="suave" id="muNum"></p><button class="pill" id="muFalta" aria-pressed="false">Solo sin mi porqué</button></div><div id="muLista"></div></div>
       <aside>
         <div id="muRep"></div>
         <p class="mu-todo hide" id="muTodo"><button class="lnk" id="muTodoBt">Escuchar completa</button><span id="muTodoTx"></span><a class="lnk" id="muAbrir" target="_blank" rel="noopener">Abrir</a></p>
@@ -2432,10 +2433,25 @@ const MES3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","d
 Object.assign(S,{lnRaw:[],ln:[],lnDe:null,lnSel:null,lnTipo:"dificil",lnEd:null,lnMom:null});
 const diaN=f=>{const [y,m,d]=String(f).split("-").map(Number);return Date.UTC(y,(m||1)-1,d||1)/864e5};
 const fechaLarga=f=>new Date(f+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"});
-const lnClase=(c,de=S.lnDe)=>S.ln.filter(x=>x.v.clase===c&&(!de||x.por===de)).sort((a,b)=>(a.v.orden||0)-(b.v.orden||0));
-const lnMoms=(de=S.lnDe)=>S.ln.filter(x=>x.v.clase==="momento"&&x.por===de).sort((a,b)=>a.v.fecha.localeCompare(b.v.fecha)||(a.v.orden||0)-(b.v.orden||0));
+const lnClase=(c,de=S.lnDe)=>S.ln.filter(x=>x.v.clase===c&&(!de||de==="dos"||x.por===de)).sort((a,b)=>(a.v.orden||0)-(b.v.orden||0));
+const lnMoms=(de=S.lnDe)=>S.ln.filter(x=>x.v.clase==="momento"&&(de==="dos"||x.por===de)).sort((a,b)=>a.v.fecha.localeCompare(b.v.fecha)||(a.v.orden||0)-(b.v.orden||0));
 const lnNivel=v=>+v.nivel>=1&&+v.nivel<=5?+v.nivel:NIVEL_L[v.tipo]||3;
 const lnMio=()=>S.lnDe===S.quien;
+const lnMia=x=>!!x&&x.por===S.quien;
+const lnQuien=x=>S.lnDe==="dos"?`<small class="${x.por==="rafa"?"cR":"cA"}">${NOMBRE[x.por]||""}</small>`:"";
+/* La línea de los dos: cada quien pesa lo mismo aunque uno tenga más entradas.
+   Lejos de lo que alguien anotó, su peso baja, y ahí manda quien sí contó algo de esas fechas. */
+function lnEn(l,d){
+  let a=null,b=null;for(const e of l){if(e.d<=d)a=e;else{b=e;break}}
+  const n=!a?b.n:!b?a.n:a.n+(b.n-a.n)*(d-a.d)/(b.d-a.d),lejos=Math.min(a?d-a.d:1e9,b?b.d-d:1e9);
+  return {n,p:a&&b?Math.exp(-Math.max(0,lejos-30)/45):Math.exp(-lejos/20)};
+}
+function lnJuntas(ms){
+  const de=q=>ms.filter(x=>x.por===q).map(x=>({d:diaN(x.v.fecha),n:lnNivel(x.v)})),ls=[de("andrea"),de("rafa")].filter(l=>l.length),ds=ls.flat().map(e=>e.d);
+  const a=Math.min(...ds),z=Math.max(...ds),paso=Math.max(1,(z-a)/140),r=[];
+  for(let d=a;;d=Math.min(z,d+paso)){const v=ls.map(l=>lnEn(l,d)),p=v.reduce((t,x)=>t+x.p,0);r.push({d,n:v.reduce((t,x)=>t+x.n*x.p,0)/p});if(d>=z)break}
+  return r;
+}
 async function lnGuardar(id,v,viejo){if(!LLAVE)return;
   await refB.linea.doc(id).set({por:viejo?viejo.por:S.quien,creado:viejo?viejo.creado:Date.now(),...await cifrar(v)})}
 const lnNuevo=v=>lnGuardar(S.quien+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{orden:Date.now(),...v});
@@ -2448,27 +2464,32 @@ async function renderLinea(){
   if(!S.booted||!LLAVE)return;const v=++lnV;
   const l=(await Promise.all(S.lnRaw.map(async d=>({id:d.id,por:d.por,creado:d.creado||0,v:await descifrar(d)})))).filter(d=>d.v);
   if(v!==lnV)return;S.ln=l;
-  /* se abre en la línea propia; si está vacía y la otra no, en la otra */
-  if(!S.lnDe)S.lnDe=!lnMoms(S.quien).length&&lnMoms(otro()).length?otro():S.quien;
+  /* se abre en la de los dos si ambos contaron algo; si no, en la que tenga entradas */
+  if(!S.lnDe)S.lnDe=lnMoms("andrea").length&&lnMoms("rafa").length?"dos":!lnMoms(S.quien).length&&lnMoms(otro()).length?otro():S.quien;
   pintarLinea();pintarMusica();
 }
 function pintarLinea(){
   const n=NOMBRE[S.lnDe],ms=lnMoms(),mio=lnMio();
   $$("#lnDe button").forEach(b=>b.classList.toggle("on",b.dataset.q===S.lnDe));
-  $("#lnTit").textContent=`Cómo se ha sentido ${n}`;$("#lnSub").textContent="Más arriba, mejor. Toca un punto para "+(mio?"leerlo o cambiarlo.":"leerlo.");$("#lnBtEd").classList.toggle("hide",!ms.length);
+  const dos=S.lnDe==="dos",falta=["andrea","rafa"].filter(q=>!ms.some(m=>m.por===q));
+  $("#lnTit").textContent=dos?"Cómo lo vivieron los dos":`Cómo se ha sentido ${n}`;
+  $("#lnSub").textContent=dos?(falta.length===1?`Falta la parte de ${NOMBRE[falta[0]]}. En cuanto anote algo, la línea se acomoda.`:"La línea gruesa junta a los dos con el mismo peso, y se acomoda con cada cosa que anoten."):"Más arriba, mejor. Toca un punto para "+(mio?"leerlo o cambiarlo.":"leerlo.");
+  $("#lnBtEd").classList.toggle("hide",!lnMia(ms.find(m=>m.id===S.lnSel)||ms.at(-1)));
+  $("#lnLeyT").classList.toggle("hide",dos);$("#lnLeyD").classList.toggle("hide",!dos);
   if(!ms.some(m=>m.id===S.lnSel))S.lnSel=ms.length?ms.at(-1).id:null;
   const cita=S.ln.find(x=>x.v.clase==="cita"),d=cita&&cita.v.fecha?Math.round(diaN(cita.v.fecha)-diaN(hoyISO())):-1;
   $("#lnTer").textContent=d>0?d:d===0?"Hoy":"–";$("#lnNum").textContent=ms.length;
   const ck=lnClase("pedi").flatMap(p=>(p.v.checks||[]).slice(-4));
   $("#lnSi").textContent=ck.length?Math.round(100*ck.filter(c=>c.estado==="si").length/ck.length)+"%":"–";
-  $("#lnAgregar").classList.toggle("hide",!mio);$("#lnEtapasBox").classList.toggle("hide",!mio);
-  $$("#p-bitacora [data-solo-mio]").forEach(f=>f.classList.toggle("hide",!mio));
+  $("#lnAgregar").classList.toggle("hide",S.lnDe===otro());$("#lnEtapasBox").classList.toggle("hide",!mio);
+  $$("#p-bitacora [data-solo-mio]").forEach(f=>f.classList.toggle("hide",S.lnDe===otro()));
   if(cita&&document.activeElement!==$("#lnCita"))$("#lnCita").value=cita.v.fecha||"";
   dibujarLinea();pintarMomento();pintarSenti();
   if(!S.lnEd)pintarListas();
   if(!$("#lnEtapas").contains(document.activeElement))$("#lnEtapas").innerHTML=lnEtapas().map(e=>`<div class="ln-et" data-id="${esc(e.id)}"><input type="date" data-f="desde" value="${esc(e.v.desde)}" aria-label="Desde"><input type="text" data-f="nombre" value="${esc(e.v.nombre)}" maxlength="60" aria-label="Etapa"><button class="px" data-quitar aria-label="Quitar">×</button></div>`).join("");
 }
-const lnEtapas=()=>lnClase("etapa").sort((a,b)=>a.v.desde.localeCompare(b.v.desde));
+/* en la vista de los dos solo salen si las puso una persona, para no encimar dos versiones */
+const lnEtapas=()=>(S.lnDe==="dos"&&new Set(lnClase("etapa").map(x=>x.por)).size>1?[]:lnClase("etapa")).sort((a,b)=>a.v.desde.localeCompare(b.v.desde));
 
 /* cada hito busca un renglón donde ni su texto ni su raya se encimen con otro */
 function acomodar(ls,W){
@@ -2489,9 +2510,14 @@ function dibujarLinea(){
   const t0=diaN(s[0].v.fecha)-8,t1=Math.max(diaN(hoyISO()),diaN(s.at(-1).v.fecha))+4,X=f=>M+(diaN(f)-t0)/(t1-t0)*(W-2*M);
   const top=14,bot=top+alto,eje=bot+18,Y=n=>bot-(n-1)/4*alto,pts=s.map(e=>[X(e.v.fecha),Y(lnNivel(e.v))]);
   lnCv.font=`500 ${fs}px Poppins, sans-serif`;
-  const labs=s.map((e,i)=>e.v.hito?{x:pts[i][0],w:lnCv.measureText(e.v.hito).width,t:e.v.hito}:null).filter(Boolean);
+  const labs=s.map((e,i)=>e.v.hito?{x:pts[i][0],w:lnCv.measureText(e.v.hito).width,t:e.v.hito,q:e.por}:null).filter(Boolean);
   const ly=eje+38;let fin;
-  if(chico){const g=fs+4;labs.forEach((l,i)=>l.lx=i?Math.max(l.x,labs[i-1].lx+g):l.x);
+  if(chico){
+    /* si no caben todos los nombres se quitan los más juntos, primero de quien tiene más; los puntos se quedan */
+    const util=W-2*M-fs-2,cabe=Math.floor(util/(fs+1))+1;
+    while(labs.length>cabe){const a=labs.filter(l=>l.q==="andrea").length,q=a*2>=labs.length?"andrea":"rafa";let m=-1,min=1e9;
+      labs.forEach((l,i)=>{if(l.q===q&&i&&l.x-labs[i-1].x<min){min=l.x-labs[i-1].x;m=i}});labs.splice(m<0?labs.length-1:m,1)}
+    const g=Math.min(fs+4,util/Math.max(1,labs.length-1));labs.forEach((l,i)=>l.lx=i?Math.max(l.x,labs[i-1].lx+g):l.x);
     for(let i=labs.length-1;i>=0;i--)labs[i].lx=Math.max(M+2,Math.min(labs[i].lx,i<labs.length-1?labs[i+1].lx-g:W-M-fs));
     fin=ly+Math.max(0,...labs.map(l=>l.w))}
   else fin=ly+(acomodar(labs,W)-1)*20;
@@ -2501,29 +2527,34 @@ function dibujarLinea(){
   for(let d=new Date(t0*864e5);d.getTime()<=t1*864e5;d.setUTCDate(d.getUTCDate()+1)){if(d.getUTCDate()!==1)continue;
     const x=X(d.toISOString().slice(0,10)),m=d.getUTCMonth();
     o+=`<line class="ln-t" x1="${x}" x2="${x}" y1="${eje-4}" y2="${eje+4}"/><text class="ln-mes" x="${x+3}" y="${eje+16}">${x>W-40&&mw>=34?"":mw<34?MES3[m][0]:MES3[m]+(m?"":" "+String(d.getUTCFullYear()).slice(2))}</text>`}
-  const lim=y=>Math.min(bot,Math.max(top,y));let c=`M${pts[0]}`;
-  for(let i=1;i<pts.length;i++){const p0=pts[i-2]||pts[i-1],p1=pts[i-1],p2=pts[i],p3=pts[i+1]||p2;
-    c+=` C${p1[0]+(p2[0]-p0[0])/6},${lim(p1[1]+(p2[1]-p0[1])/6)} ${p2[0]-(p3[0]-p1[0])/6},${lim(p2[1]-(p3[1]-p1[1])/6)} ${p2}`}
-  o+=`<path class="ln-curva" d="${c}"/>`;
+  const lim=y=>Math.min(bot,Math.max(top,y)),camino=pts=>{let c=`M${pts[0]}`;
+    for(let i=1;i<pts.length;i++){const p0=pts[i-2]||pts[i-1],p1=pts[i-1],p2=pts[i],p3=pts[i+1]||p2;
+      c+=` C${p1[0]+(p2[0]-p0[0])/6},${lim(p1[1]+(p2[1]-p0[1])/6)} ${p2[0]-(p3[0]-p1[0])/6},${lim(p2[1]-(p3[1]-p1[1])/6)} ${p2}`}
+    return c};
+  const dos=S.lnDe==="dos";
+  if(dos){["andrea","rafa"].forEach(q=>{const p=pts.filter((_,i)=>s[i].por===q);if(p.length>1)o+=`<path class="ln-curva ln-una" style="stroke:var(--${q})" d="${camino(p)}"/>`});
+    o+=`<path class="ln-curva ln-junta" d="M${lnJuntas(s).map(e=>[M+(e.d-t0)/(t1-t0)*(W-2*M),Y(e.n)]).join("L")}"/>`}
+  else o+=`<path class="ln-curva" d="${camino(pts)}"/>`;
   labs.forEach(l=>{if(chico){o+=`<path class="ln-t" d="M${l.x},${eje} V${eje+22} L${l.lx},${ly-8} V${ly-3}"/><text class="ln-lab" style="font-size:${fs}px" transform="translate(${l.lx},${ly}) rotate(90)" dy=".35em">${esc(l.t)}</text>`;return}
     const y=ly+l.r*20;o+=`<line class="ln-t" x1="${l.x}" x2="${l.x}" y1="${eje}" y2="${y+2}"/><text class="ln-lab" style="font-size:${fs}px" x="${l.a==="start"?l.x+4:l.x-4}" y="${y}" text-anchor="${l.a}">${esc(l.t)}</text>`});
   ets.forEach((e,i)=>{const a=Math.max(M,X(e.v.desde))+1,b=Math.min(W-M,X(ets[i+1]?ets[i+1].v.desde:hoyISO()))-1;if(b<=a)return;const m=(a+b)/2;
     o+=`<path class="ln-br" d="M${a},${ye-7} v7 H${b} v-7 M${m},${ye} v5"/><g class="ln-num"><circle cx="${m}" cy="${ye+14}" r="9"/><text x="${m}" y="${ye+18}" text-anchor="middle">${i+1}</text></g>`});
   const r=chico?5:6;
-  s.forEach((e,i)=>{const on=e.id===S.lnSel;o+=`<g class="ln-p${on?" on":""}" data-id="${esc(e.id)}" tabindex="0" role="button" aria-label="${esc(fechaLarga(e.v.fecha)+": "+e.v.titulo)}"><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="12" fill="transparent" stroke="none"/><circle class="v" cx="${pts[i][0]}" cy="${pts[i][1]}" r="${on?r+2.5:r}" fill="var(--t-${e.v.tipo in TIPOS_L?e.v.tipo:"dificil"})"/></g>`});
+  s.forEach((e,i)=>{const on=e.id===S.lnSel;o+=`<g class="ln-p${on?" on":""}" data-id="${esc(e.id)}" tabindex="0" role="button" aria-label="${esc((dos?NOMBRE[e.por]+", ":"")+fechaLarga(e.v.fecha)+": "+e.v.titulo)}"><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="12" fill="transparent" stroke="none"/><circle class="v" cx="${pts[i][0]}" cy="${pts[i][1]}" r="${on?r+2.5:r}" fill="var(--${dos?e.por:"t-"+(e.v.tipo in TIPOS_L?e.v.tipo:"dificil")})"/></g>`});
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.height=H+"px";svg.innerHTML=o;
   $("#lnEtLey").innerHTML=ets.map((e,i)=>`<span><b>${i+1}</b>${esc(e.v.nombre)}</span>`).join("");
 }
 function pintarMomento(){
   const s=lnMoms(),i=s.findIndex(e=>e.id===S.lnSel),e=s[i];
-  $("#lnDet").innerHTML=!e?`<p class="suave">Todavía no hay momentos aquí.</p>`:`<div class="bt-meta"><span>${esc(fechaLarga(e.v.fecha))}</span><span>${TIPOS_L[e.v.tipo]||""}</span></div><h3>${esc(e.v.titulo)}</h3>${e.v.texto?`<p>${esc(e.v.texto)}</p>`:""}
+  $("#lnDet").innerHTML=!e?`<p class="suave">Todavía no hay momentos aquí.</p>`:`<div class="bt-meta"><span>${esc(fechaLarga(e.v.fecha))}</span><span>${TIPOS_L[e.v.tipo]||""}</span>${S.lnDe==="dos"?`<span class="${e.por==="rafa"?"cR":"cA"}">${NOMBRE[e.por]}</span>`:""}</div><h3>${esc(e.v.titulo)}</h3>${e.v.texto?`<p>${esc(e.v.texto)}</p>`:""}
     ${(e.v.senti||[]).length?`<div class="ln-chips">${e.v.senti.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
     <div class="ln-nav"><button class="btn linea chico" data-paso="-1"${i?"":" disabled"}>Anterior</button><span class="suave">${i+1} de ${s.length}</span><button class="btn linea chico" data-paso="1"${i<s.length-1?"":" disabled"}>Siguiente</button></div>
-    ${lnMio()?`<div class="ln-nav izq"><button class="btn chico" data-editar>Editar</button><button class="lnk" data-borrar>Borrar</button></div>`:""}`;
+    ${!lnMia(e)?`<div class="ln-nav izq"><button class="btn chico" data-yo>Contar cómo lo viví yo</button></div>`:`<div class="ln-nav izq"><button class="btn chico" data-editar>Editar</button><button class="lnk" data-borrar>Borrar</button></div>`}`;
+  $("#lnBtEd").classList.toggle("hide",!lnMia(e));
 }
 function lnElegir(id){
   /* si se está editando otro momento, se pasa a editar este */
-  if(S.lnMom){if(id===S.lnMom||S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;S.lnSel=id;lnForm(S.ln.find(x=>x.id===id));return pintarMomento()}
+  if(S.lnMom){if(id===S.lnMom||S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;S.lnSel=id;const x=S.ln.find(x=>x.id===id);lnForm(lnMia(x)?x:null);return pintarMomento()}
   S.lnSel=id;dibujarLinea();pintarMomento()}
 function pintarSenti(){
   const c={};lnMoms().forEach(e=>(e.v.senti||[]).forEach(x=>{x=String(x).trim().toLowerCase();if(x)c[x]=(c[x]||0)+1}));
@@ -2533,15 +2564,15 @@ function pintarSenti(){
 const lnBots=id=>`<span class="ln-bots"><button class="lnk" data-ed="${esc(id)}">Editar</button><button class="px" data-quitar="${esc(id)}" aria-label="Quitar">×</button></span>`;
 const lnCampo=(x,campos)=>`<div class="ln-it" data-id="${esc(x.id)}"><div class="ln-ed">${campos}<div class="ln-nav izq"><button class="btn chico" data-ok>Guardar</button><button class="btn linea chico" data-no>Cancelar</button></div></div></div>`;
 function pintarListas(){
-  const mio=lnMio(),nada=t=>`<div class="vacio">${t}</div>`;
+  const nada=t=>`<div class="vacio">${t}</div>`;
   $("#lnPedi").innerHTML=lnClase("pedi").map(p=>{
     if(S.lnEd===p.id)return lnCampo(p,`<input type="text" data-f="nombre" maxlength="120" value="${esc(p.v.nombre)}" aria-label="Petición">${(p.v.checks||[]).length?`<button class="lnk" data-deshacer>Quitar la última marca</button>`:""}`);
     const ck=p.v.checks||[],u=ck.slice(-4),pc=u.length?Math.round(100*u.filter(c=>c.estado==="si").length/u.length)+"% sí":"Sin marcas";
-    return `<div class="ln-it" data-id="${esc(p.id)}"><div class="ln-fila"><b>${esc(p.v.nombre)}</b><span class="suave">${pc}</span>${mio?lnBots(p.id):""}</div>
-      <div class="ln-fila"><div class="ln-pts">${ck.slice(-8).map(c=>`<i class="${esc(c.estado)}" title="${esc(c.fecha)}"></i>`).join("")}</div>${mio?`<div class="frases"><button class="pill" data-m="si">Sí</button><button class="pill" data-m="medio">A medias</button><button class="pill" data-m="no">No</button></div>`:""}</div></div>`}).join("")||nada("Sin peticiones.");
+    return `<div class="ln-it" data-id="${esc(p.id)}"><div class="ln-fila"><b>${esc(p.v.nombre)}</b>${lnQuien(p)}<span class="suave">${pc}</span>${lnMia(p)?lnBots(p.id):""}</div>
+      <div class="ln-fila"><div class="ln-pts">${ck.slice(-8).map(c=>`<i class="${esc(c.estado)}" title="${esc(c.fecha)}"></i>`).join("")}</div>${lnMia(p)?`<div class="frases"><button class="pill" data-m="si">Sí</button><button class="pill" data-m="medio">A medias</button><button class="pill" data-m="no">No</button></div>`:""}</div></div>`}).join("")||nada("Sin peticiones.");
   $("#lnParte").innerHTML=lnClase("parte").map(y=>S.lnEd===y.id
     ?lnCampo(y,`<input type="text" data-f="titulo" maxlength="200" value="${esc(y.v.titulo)}" aria-label="Título"><textarea data-f="texto" rows="3" maxlength="2000" placeholder="Detalle (opcional)" aria-label="Detalle">${esc(y.v.texto||"")}</textarea>`)
-    :`<div class="ln-it" data-id="${esc(y.id)}"><div class="ln-fila"><b>${esc(y.v.titulo)}</b>${mio?lnBots(y.id):""}</div>${y.v.texto?`<p>${esc(y.v.texto)}</p>`:""}</div>`).join("")||nada("Nada anotado.");
+    :`<div class="ln-it" data-id="${esc(y.id)}"><div class="ln-fila"><b>${esc(y.v.titulo)}</b>${lnQuien(y)}${lnMia(y)?lnBots(y.id):""}</div>${y.v.texto?`<p>${esc(y.v.texto)}</p>`:""}</div>`).join("")||nada("Nada anotado.");
   /* los temas para terapia son de los dos y cualquiera los palomea */
   $("#lnTemas").innerHTML=lnClase("terapia",null).map(q=>S.lnEd===q.id
     ?lnCampo(q,`<textarea data-f="texto" rows="2" maxlength="300" aria-label="Tema">${esc(q.v.texto)}</textarea>`)
@@ -2554,7 +2585,7 @@ function lnForm(e){
   /* el mismo formulario sirve para editar, en el lugar del momento, y para anotar */
   $(e?"#lnEdita":"#lnAgregar").append($("#lnForm"));$("#lnEdita").classList.toggle("hide",!e);$("#lnDet").classList.toggle("hide",!!e);$("#lnAgregar").open=false;dibujarLinea();
 }
-const lnEditarSel=()=>{const x=lnMio()&&S.ln.find(y=>y.id===S.lnSel);if(!x)return;lnForm(x);$("#lnEdita").scrollIntoView({behavior:"smooth",block:"nearest"})};
+const lnEditarSel=()=>{const x=S.ln.find(y=>y.id===S.lnSel);if(!lnMia(x))return;lnForm(x);$("#lnEdita").scrollIntoView({behavior:"smooth",block:"nearest"})};
 /* la curva se mueve mientras se cambia el nivel o el tipo */
 function lnVer(){S.lnSucio=true;if(S.lnMom){S.lnPrev={nivel:+$("#lNivel").value,tipo:S.lnTipo};dibujarLinea()}}
 function lnPonTipo(t){S.lnTipo=t;$$("#lTipos .pill").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
@@ -2590,7 +2621,7 @@ function abrirCarga(l){
 function lnCuenta(){const n=$$("#lnCargaLista input[value]:checked").length;$("#lnSubir").textContent=`Subir ${n}`;$("#lnSubir").disabled=!n}
 
 function lineaEvents(){
-  $("#lnDe").innerHTML=["andrea","rafa"].map(q=>`<button class="pill" data-q="${q}">${NOMBRE[q]}</button>`).join("");
+  $("#lnDe").innerHTML=["dos","andrea","rafa"].map(q=>`<button class="pill" data-q="${q}">${NOMBRE[q]||"Los dos"}</button>`).join("");
   $("#lnDe").onclick=e=>{const b=e.target.closest("[data-q]");if(b){S.lnDe=b.dataset.q;S.lnSel=null;S.lnEd=null;lnForm();pintarLinea()}};
   $("#lTipos").innerHTML=Object.entries(TIPOS_L).map(([k,n])=>`<button type="button" class="pill" data-t="${k}"><i style="background:var(--t-${k})"></i>${n}</button>`).join("");
   $("#lTipos").onclick=e=>{const b=e.target.closest("[data-t]");if(b){lnPonTipo(b.dataset.t);lnVer()}};
@@ -2600,7 +2631,7 @@ function lineaEvents(){
   $("#lnBtAdd").onclick=()=>{if(S.lnMom){if(S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;lnForm()}$("#lnAgregar").open=true;$("#lnAgregar").scrollIntoView({behavior:"smooth",block:"nearest"});$("#lTit").focus({preventScroll:true})};
   $("#lnBarras").onclick=e=>{const b=e.target.closest("[data-s]"),m=e.target.closest("[data-mom]");
     if(b){S.lnSen=S.lnSen===b.dataset.s?null:b.dataset.s;pintarSenti()}
-    if(m){S.lnSel=m.dataset.mom;S.bitSeg="linea";pintarBitSeg();lnForm();pintarMomento();if(lnMio())lnEditarSel();else $("#lnDet").scrollIntoView({block:"nearest"})}};
+    if(m){S.lnSel=m.dataset.mom;S.bitSeg="linea";pintarBitSeg();lnForm();pintarMomento();if(lnMia(S.ln.find(x=>x.id===S.lnSel)))lnEditarSel();else $("#lnDet").scrollIntoView({block:"nearest"})}};
   lnForm();
   $("#lnForm").onsubmit=async e=>{e.preventDefault();const titulo=$("#lTit").value.trim(),fecha=$("#lFecha").value;if(!titulo||!fecha)return;
     const viejo=S.ln.find(x=>x.id===S.lnMom),v={clase:"momento",orden:viejo?viejo.v.orden:Date.now(),fecha,titulo,texto:$("#lTexto").value.trim(),tipo:S.lnTipo,nivel:+$("#lNivel").value,hito:$("#lHito").value.trim(),
@@ -2613,6 +2644,8 @@ function lineaEvents(){
   $("#lnDet").addEventListener("click",e=>{const s=lnMoms(),i=s.findIndex(x=>x.id===S.lnSel),p=e.target.closest("[data-paso]");
     if(p&&s[i+ +p.dataset.paso])lnElegir(s[i+ +p.dataset.paso].id);
     if(e.target.matches("[data-editar]"))lnEditarSel();
+    /* misma fecha y título, en la línea propia; lo de la otra persona no se toca */
+    if(e.target.matches("[data-yo]")){const m=s[i];if(S.lnDe!=="dos"){S.lnDe="dos";S.lnSel=m.id;pintarLinea()}lnForm();$("#lFecha").value=m.v.fecha;$("#lTit").value=m.v.titulo;$("#lnAgregar").open=true;$("#lnAgregar").scrollIntoView({behavior:"smooth",block:"nearest"})}
     if(e.target.matches("[data-borrar]")&&confirm(`¿Borrar "${s[i].v.titulo}"? No se puede deshacer.`))refB.linea.doc(s[i].id).delete()});
   let w=0;new ResizeObserver(()=>{const n=$("#lnMarco").clientWidth;if(n&&n!==w){w=n;dibujarLinea()}}).observe($("#lnMarco"));
   document.fonts&&document.fonts.ready.then(dibujarLinea);
@@ -2664,21 +2697,24 @@ async function datosEnlace(k){
 const canciones=()=>lnClase("cancion",null);
 const laPlaylist=()=>S.ln.find(x=>x.v.clase==="playlist");
 async function agregarMusica(tx){
-  const err=$("#muErr"),btn=$("#muAdd"),lineas=[...new Set(tx.split(/\n|\s+(?=https:\/\/)/).map(x=>x.trim()).filter(Boolean))];
+  const err=$("#muErr"),btn=$("#muAdd"),/* en cada renglón: un enlace, varios, "Canción - Artista", o "Canción - Artista enlace" */
+    lineas=[...new Set(tx.split("\n").flatMap(r=>(r.match(/https:\/\//g)||[]).length>1?r.split(/\s+(?=https:\/\/)/):[r]).map(x=>x.trim()).filter(Boolean))];
   if(!lineas.length||!LLAVE)return;
   btn.disabled=true;err.textContent=lineas.length>1?`Buscando ${lineas.length} canciones…`:"Buscando…";
   try{
     const hay=new Set(canciones().map(x=>(leerEnlace(x.v.url||"")||{}).clave).filter(Boolean)),b=fdb.batch(),t=Date.now();let n=0,rep=0,sin=0,lista=null;
     const nuevas=[];
-    for(const l of lineas){const k=leerEnlace(l);
+    for(const r of lineas){const m=r.match(/^(.+?)\s+(https:\/\/\S+)$/),l=m?m[1]:r,k=leerEnlace(m?m[2]:r);
       if(k&&k.lista){lista=k;continue}
       if(k&&k.clave){if(hay.has(k.clave)){rep++;continue}hay.add(k.clave)}
-      nuevas.push({l,k})}
+      nuevas.push({l,k,nom:!!m})}
     /* de seis en seis para no saturar */
     for(let i=0;i<nuevas.length;i+=6)await Promise.all(nuevas.slice(i,i+6).map(async x=>x.d=x.k?await datosEnlace(x.k):{}));
-    for(const {l,k,d} of nuevas){
-      const [a,...z]=k?[]:l.split(/\s+[-–—]\s+/);if(k&&!d.titulo)sin++;
-      b.set(refB.linea.doc(`${S.quien}-c-${t.toString(36)}-${n}`),{por:S.quien,creado:t,...await cifrar({clase:"cancion",orden:t+n,titulo:k?d.titulo||"Canción sin nombre":a,artista:k?d.artista||"":z.join(" - "),url:k?k.url:"",foto:d.foto||"",porque:{}})});n++}
+    for(const {l,k,d,nom} of nuevas){
+      /* el artista va después del último guion, por si el título trae otro */
+      if(!k||nom){const c=l.match(/^(.*)\s[-–—]\s(.+)$/);d.titulo=c?c[1]:l;d.artista=c?c[2]:""}
+      if(!d.titulo)sin++;
+      b.set(refB.linea.doc(`${S.quien}-c-${t.toString(36)}-${n}`),{por:S.quien,creado:t,...await cifrar({clase:"cancion",orden:t+n,titulo:d.titulo||"Canción sin nombre",artista:d.artista||"",url:k?k.url:"",foto:d.foto||"",porque:{}})});n++}
     if(lista){const d=await datosEnlace(lista),v=laPlaylist();b.set(refB.linea.doc("playlist"),{por:v?v.por:S.quien,creado:v?v.creado:t,...await cifrar({clase:"playlist",url:lista.url,titulo:d.titulo||"La playlist"})})}
     await b.commit();$("#muTx").value="";
     err.textContent=[n?`${n} ${n===1?"canción agregada":"canciones agregadas"}.`:"",lista?"La playlist ya está en el reproductor.":"",rep?`${rep} ya ${rep===1?"estaba":"estaban"}.`:"",sin?`${sin} sin nombre: se le pone con Editar.`:""].filter(Boolean).join(" ");
@@ -2696,22 +2732,25 @@ function pintarMusica(){
   const p=laPlaylist(),l=canciones(),yo=S.quien,el=otro();if(!yo)return;
   $("#muTodo").classList.toggle("hide",!p);
   if(p){$("#muTodoTx").textContent=p.v.titulo;$("#muAbrir").href=/^https:\/\//.test(p.v.url)?p.v.url:"#"}
-  $("#muNum").textContent=l.length?`${l.length} ${l.length===1?"canción":"canciones"}`:"";
+  const conMi=x=>!!(x.v.porque||{})[yo],ya=l.filter(conMi).length;
+  $("#muNum").textContent=l.length?`${l.length} ${l.length===1?"canción":"canciones"}, ${ya} con tu porqué`:"";
+  $("#muFalta").classList.toggle("hide",!l.length);$("#muFalta").classList.toggle("on",!!S.muFalta);$("#muFalta").setAttribute("aria-pressed",!!S.muFalta);
   if($("#p-musica").classList.contains("on")&&p&&!muSuena)tocar(leerEnlace(p.v.url));
   /* no se vuelve a dibujar mientras alguien escribe */
   if($("#muLista").contains(document.activeElement)&&document.activeElement.matches("input,textarea"))return;
-  $("#muLista").innerHTML=l.map(x=>{const v=x.v,k=leerEnlace(v.url||""),q=v.porque||{},c=k?k.clave:"";
+  $("#muLista").innerHTML=l.filter(x=>!S.muFalta||!conMi(x)||S.muEd===x.id).map(x=>{const v=x.v,k=leerEnlace(v.url||""),q=v.porque||{},c=k?k.clave:"";
     const cab=S.muEd===x.id?`<div class="ln-ed"><input type="text" data-f="titulo" maxlength="160" value="${esc(v.titulo)}" aria-label="Canción" placeholder="Canción"><input type="text" data-f="artista" maxlength="120" value="${esc(v.artista||"")}" aria-label="Artista" placeholder="Artista"><input type="text" data-f="url" maxlength="400" value="${esc(v.url||"")}" aria-label="Enlace" placeholder="Enlace de Spotify o YouTube"><div class="ln-nav izq"><button class="btn chico" data-ok>Guardar</button><button class="btn linea chico" data-no>Cancelar</button><button class="lnk" data-borrar>Borrar canción</button></div></div>`
       :`<div class="mu-cab"><div><h3>${esc(v.titulo)}</h3>${v.artista?`<p class="suave">${esc(v.artista)}</p>`:""}</div><div class="mu-bt">${k&&k.marco?`<button class="btn linea chico" data-tocar>Escuchar</button>`:k?`<a class="btn linea chico" href="${esc(k.url)}" target="_blank" rel="noopener">Abrir</a>`:""}<button class="lnk" data-ed>Editar</button></div></div>`;
     return `<article class="mu-c${c&&c===muSuena?" on":""}" data-id="${esc(x.id)}" data-k="${esc(c)}">${v.foto?`<img src="${esc(v.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mu-sin"><svg class="svgi"><use href="#i-nota"/></svg></span>`}<div class="mu-tx">${cab}
       <label class="mu-por"><small class="${yo==="rafa"?"cR":"cA"}">Por qué, según ${NOMBRE[yo]}</small><textarea data-porque rows="1" maxlength="3000" placeholder="Escribir por qué fue importante">${esc(q[yo]||"")}</textarea></label>
-      ${q[el]?`<div class="mu-por"><small class="${el==="rafa"?"cR":"cA"}">Por qué, según ${NOMBRE[el]}</small><p>${esc(q[el])}</p></div>`:""}</div></article>`}).join("")||`<div class="vacio">Todavía no hay canciones.</div>`;
+      ${q[el]?`<div class="mu-por"><small class="${el==="rafa"?"cR":"cA"}">Por qué, según ${NOMBRE[el]}</small><p>${esc(q[el])}</p></div>`:""}</div></article>`}).join("")||`<div class="vacio">${l.length?"Todas tienen tu porqué.":"Todavía no hay canciones."}</div>`;
   $$("#muLista [data-porque]").forEach(muAlto);
 }
 const muAlto=t=>{t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+2+"px"};
 function musicaEvents(){
   const L=$("#muLista"),de=e=>{const c=e.target.closest(".mu-c");return c&&S.ln.find(x=>x.id===c.dataset.id)};
   $("#muF").onsubmit=e=>{e.preventDefault();agregarMusica($("#muTx").value)};
+  $("#muFalta").onclick=()=>{S.muFalta=!S.muFalta;pintarMusica()};
   $("#muTodoBt").onclick=()=>{const p=laPlaylist();if(p)tocar(leerEnlace(p.v.url))};
   /* el porqué se guarda solo al dejar de escribir */
   const espera={};
