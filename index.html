@@ -561,6 +561,23 @@ details.hoja[open]{padding-bottom:22px}
 
 #guardado summary{cursor:pointer}#guardado summary h3{display:inline;font-size:clamp(20px,2vw,26px)}
 #guardado>p{margin:14px 0}#guardado h4{margin:30px 0 14px;font-weight:600;color:var(--titulo)}
+/* Guía para empezar */
+.gu-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+#lnGuia{max-width:860px;margin-bottom:18px}#lnGuia>p{max-width:62ch;margin:6px 0 0;line-height:1.6}
+#lnGuia ol{list-style:none;margin:20px 0 0;padding:0}
+#lnGuia li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--linea)}
+#lnGuia li>i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.3px solid var(--titulo);color:var(--titulo);font-style:normal;font-weight:600;font-size:14px}
+#lnGuia li.ya>i{background:var(--t-bonito);border-color:var(--t-bonito);color:var(--hoja)}
+#lnGuia li b{display:block;font-weight:600}#lnGuia li p{font-size:15.5px;line-height:1.5;color:var(--tinta2);margin:0}
+#lnGuia .gu-pie{font-size:15px;color:var(--tinta2)}
+#lnDos.solo{grid-template-columns:minmax(0,860px)}#lnDos.solo>div:first-child{display:none}
+#lnDet:empty{display:none}#lnAgregar,#lnMarcoH,#lnEdita{scroll-margin-top:90px}
+#lnForm small{display:block;font-size:14px;color:var(--suave);margin-top:5px;line-height:1.45}
+#lnForm .f{display:block;margin-bottom:20px}.gu-ext{display:flex!important;justify-content:space-between}.gu-ext i{font-style:normal}
+.gu-et{display:block;font-size:15.5px;margin-bottom:8px}#lnForm label.f>span{font-size:15.5px;letter-spacing:0;text-transform:none;color:var(--tinta)}
+.gu-sug{margin-bottom:10px}.gu-sug .pill{font-size:14px;padding:5px 12px}.gu-bt{flex-wrap:wrap}#lOk:not(:empty){margin-top:12px}
+#lnOtras{font-size:14.5px;color:var(--suave)}#lnOtras summary{cursor:pointer}#lnOtras p{margin:10px 0}#lnOtras .lnk{font-size:14.5px}#lnOtras textarea{display:block;width:100%;min-height:0;font-size:14.5px;margin-bottom:8px}
+@media(max-width:560px){#lnGuia li{grid-template-columns:30px minmax(0,1fr)}#lnGuia li .btn{grid-column:2;justify-self:start}}
 /* Música */
 .mu-dos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px 48px;align-items:start}
 .mu-dos aside{position:sticky;top:24px}
@@ -922,6 +939,8 @@ details.hoja[open]{padding-bottom:22px}
     <div class="cab"><div><h2 id="btH"></h2><p id="btP"></p></div></div>
     <div class="frases ln-de" id="lnDe" role="group" aria-label="De quién"></div>
     <div class="bsub" id="b-linea">
+      <div class="hoja gu-aviso hide" id="lnAviso"><p id="lnAvisoTx"></p><button class="btn chico" id="lnAvisoBt">Empezar mi línea</button></div>
+      <div class="hoja hide" id="lnGuia"></div>
       <div class="ln-cifras"><div><b id="lnTer">–</b>días a terapia</div><div><b id="lnNum">–</b>momentos</div><div><b id="lnSi">–</b>peticiones sí</div></div>
       <div class="hoja" id="lnMarcoH">
         <div class="ln-cabeza"><div><h3 id="lnTit"></h3><p class="suave" id="lnSub"></p></div><div class="mu-bt" data-solo-mio><button class="btn chico" id="lnBtEd">Editar momento</button><button class="btn linea chico" id="lnBtAdd">Agregar</button></div></div>
@@ -929,23 +948,28 @@ details.hoja[open]{padding-bottom:22px}
           <div class="ln-pie"><div class="ln-ets" id="lnEtLey"></div><div class="bt-ley hide" id="lnLeyD"><span><i style="background:var(--andrea)"></i>Andrea</span><span><i style="background:var(--rafa)"></i>Rafa</span><span><i class="ln-ley-j"></i>Los dos</span></div><div class="bt-ley" id="lnLeyT"><span><i style="background:var(--t-bonito)"></i>Bonito</span><span><i style="background:var(--t-dificil)"></i>Difícil</span><span><i style="background:var(--t-acuerdo)"></i>Acuerdo</span><span><i style="background:var(--t-terapia)"></i>Terapia</span></div></div></div>
           <div class="vacio hide" id="lnVacia">Esta línea todavía está vacía.</div></div>
       </div>
-      <div class="ln-dos">
+      <div class="ln-dos" id="lnDos">
         <div><div class="hoja" id="lnDet"></div><div class="hoja hide" id="lnEdita"><h3>Editar momento</h3></div></div>
         <div>
           <details class="hoja" id="lnAgregar"><summary>Anotar algo nuevo</summary>
             <form id="lnForm">
-              <div class="g2"><label class="f"><span>Fecha</span><input type="date" id="lFecha" required></label><label class="f"><span>Hito para la línea</span><input type="text" id="lHito" maxlength="24" placeholder="Opcional"></label></div>
-              <label class="f"><span>Título corto</span><input type="text" id="lTit" maxlength="120" placeholder="Qué pasó" required></label>
-              <div class="frases bt-tipos" id="lTipos"></div>
-              <label class="f"><span>Cómo se sintió: <b id="lNivelTx"></b></span><input type="range" id="lNivel" min="1" max="5" step="0.5"></label>
-              <label class="f"><span>Lo que pasó</span><textarea id="lTexto" rows="4" maxlength="3000"></textarea></label>
-              <label class="f"><span>Sentimientos, separados por comas</span><input type="text" id="lSenti" maxlength="300" placeholder="triste, aliviada, con miedo"></label>
-              <div class="ln-nav izq"><button class="btn">Guardar</button><button class="btn linea" type="button" id="lCancelar">Cancelar</button></div>
+              <label class="f"><span>Qué pasó, en pocas palabras</span><input type="text" id="lTit" maxlength="120" placeholder="Nuestro primer viaje" required></label>
+              <label class="f"><span>Cuándo</span><input type="date" id="lFecha" required><small>Si no te acuerdas del día exacto, pon uno aproximado.</small></label>
+              <label class="f"><span>Cómo te sentiste: <b id="lNivelTx"></b></span><input type="range" id="lNivel" min="1" max="5" step="0.5"><small class="gu-ext"><i>Muy mal</i><i>Muy bien</i></small></label>
+              <div class="f"><span class="gu-et">Qué tipo de momento fue</span><div class="frases bt-tipos" id="lTipos"></div></div>
+              <div class="f"><label for="lSenti" class="gu-et">Qué sentiste</label><div class="frases gu-sug" id="lSug"></div><input type="text" id="lSenti" maxlength="300" placeholder="O escríbelo aquí, separado por comas"></div>
+              <label class="f"><span>Cuéntalo con calma (opcional)</span><textarea id="lTexto" rows="4" maxlength="3000" placeholder="Lo que pasó y cómo lo viviste"></textarea></label>
+              <label class="f"><span>Nombre cortito para la línea (opcional)</span><input type="text" id="lHito" maxlength="24" placeholder="Primer viaje"><small>Sale escrito debajo de la línea. Sirve para los momentos más importantes.</small></label>
+              <div class="ln-nav izq gu-bt"><button class="btn">Guardar</button><button class="btn linea" id="lSeguir" value="otro">Guardar y anotar otro</button><button class="lnk" type="button" id="lCancelar">Cancelar</button></div>
+              <p class="suave" id="lOk" role="status"></p>
             </form></details>
           <details class="hoja" id="lnEtapasBox"><summary>Etapas y próxima terapia</summary>
             <label class="f"><span>Próxima terapia</span><input type="date" id="lnCita"></label>
             <p class="suave">Cada etapa dura hasta que empieza la siguiente.</p><div id="lnEtapas"></div><button class="lnk" id="lnEtAdd">+ agregar etapa</button></details>
-          <div class="bt-cargar ln-carga"><button class="lnk" id="lnCargar">Cargar una bitácora o un respaldo</button><input type="file" id="lnArchivo" accept=".html,.json" hidden><span class="err" id="lnErr"></span></div>
+          <div class="bt-cargar ln-carga"><details id="lnOtras"><summary>Otras formas</summary>
+            <p><button class="lnk" id="lnCargar">Cargar una bitácora o un respaldo</button><input type="file" id="lnArchivo" accept=".html,.json,.txt" hidden></p>
+            <p>También se puede platicar con Claude y traer aquí lo que arme. <button class="lnk" id="lnPide">Copiar instrucciones</button></p>
+            <textarea id="lnPega" rows="3" placeholder="Pegar aquí su respuesta" aria-label="Pegar la respuesta"></textarea><button class="btn linea chico" id="lnPegaBt">Revisar</button></details><span class="err" id="lnErr"></span></div>
         </div>
       </div>
     </div>
@@ -1240,7 +1264,7 @@ function deny(msg){$("#denyErr").textContent=msg;showGate("denyBox")}
 
 auth.onAuthStateChanged(async u=>{
   S.unsub.forEach(f=>f());S.unsub=[];
-  if(!u){if(S.uid){try{sessionStorage.removeItem("casa-llave-"+S.uid)}catch(e){}}LLAVE=null;S.uid=null;S.quien=null;S.lnRaw=[];S.ln=[];S.lnDe=null;S.lnEd=null;S.muEd=null;muSuena="";$("#muRep").innerHTML="";$("#muLista").innerHTML="";showGate("loginBox");return}
+  if(!u){if(S.uid){try{sessionStorage.removeItem("casa-llave-"+S.uid)}catch(e){}}LLAVE=null;S.uid=null;S.quien=null;S.lnRaw=[];S.ln=[];S.lnDe=null;S.lnFija=false;S.lnEd=null;S.muEd=null;muSuena="";$("#muRep").innerHTML="";$("#muLista").innerHTML="";showGate("loginBox");return}
   S.uid=u.uid;
   try{
     const m=await ref.miembros.get();
@@ -2420,8 +2444,8 @@ async function renderLinea(){
   if(!S.booted||!LLAVE)return;const v=++lnV;
   const l=(await Promise.all(S.lnRaw.map(async d=>({id:d.id,por:d.por,creado:d.creado||0,v:await descifrar(d)})))).filter(d=>d.v);
   if(v!==lnV)return;S.ln=l;
-  /* se abre en la de los dos si ambos contaron algo; si no, en la que tenga entradas */
-  if(!S.lnDe)S.lnDe=lnMoms("andrea").length&&lnMoms("rafa").length?"dos":!lnMoms(S.quien).length&&lnMoms(otro()).length?otro():S.quien;
+  /* se abre en la de los dos si ambos contaron algo; si no, en la propia, con la guía si está vacía */
+  if(!S.lnFija){S.lnDe=lnMoms("andrea").length&&lnMoms("rafa").length?"dos":S.quien;S.lnFija=!!l.length}
   pintarLinea();pintarMusica();
 }
 function pintarLinea(){
@@ -2440,10 +2464,31 @@ function pintarLinea(){
   $("#lnAgregar").classList.toggle("hide",S.lnDe===otro());$("#lnEtapasBox").classList.toggle("hide",!mio);
   $$("#p-bitacora [data-solo-mio]").forEach(f=>f.classList.toggle("hide",S.lnDe===otro()));
   if(cita&&document.activeElement!==$("#lnCita"))$("#lnCita").value=cita.v.fecha||"";
-  dibujarLinea();pintarMomento();pintarSenti();
+  const vacia=mio&&!ms.length;[".ln-cifras","#lnMarcoH","#lnEtapasBox"].forEach(q=>$(q).classList.toggle("hide",vacia||q==="#lnEtapasBox"&&!mio));$("#lnDos").classList.toggle("solo",vacia);
+  $("#lnVacia").textContent=`${n||"Nadie"} todavía no anota nada.`.replace("Nadie todavía no anota nada.","Todavía no hay nada anotado.");
+  pintarGuia();dibujarLinea();pintarMomento();pintarSenti();
   if(!S.lnEd)pintarListas();
   if(!$("#lnEtapas").contains(document.activeElement))$("#lnEtapas").innerHTML=lnEtapas().map(e=>`<div class="ln-et" data-id="${esc(e.id)}"><input type="date" data-f="desde" value="${esc(e.v.desde)}" aria-label="Desde"><input type="text" data-f="nombre" value="${esc(e.v.nombre)}" maxlength="60" aria-label="Etapa"><button class="px" data-quitar aria-label="Quitar">×</button></div>`).join("");
 }
+/* Guía para llenar a mano: dice qué va en cada apartado y palomea lo que ya tiene algo */
+const guiaK=()=>"casa-guia-"+S.uid;
+function pintarGuia(){
+  const yo=S.quien,el=NOMBRE[otro()],c=k=>lnClase(k,yo).length,m=lnMoms(yo).length,suyos=lnMoms(otro()).length;
+  const pasos=[["Bitácora",m,"Anota un momento importante, bonito o difícil. Con tres o cuatro ya se dibuja la línea.","anotar"],
+    ["Pedir",c("pedi"),"Lo que te gustaría que pasara más seguido.","pedir"],
+    ["Su parte",c("parte"),"Lo que reconoces que hiciste tú, con honestidad y sin castigarte.","suparte"],
+    ["Terapia",c("terapia"),"Los temas o preguntas que quieres llevar a la sesión.","terapia"]];
+  const ver=lnMio()&&(!m||pasos.some(p=>!p[1])&&!localStorage.getItem(guiaK()));
+  $("#lnGuia").classList.toggle("hide",!ver);
+  $("#lnAviso").classList.toggle("hide",lnMio()||!!m);$("#lnAvisoTx").textContent=`Falta contar cómo lo viviste tú. Tu línea es aparte y no cambia lo que escribió ${el}.`;
+  if(!ver)return;
+  $("#lnGuia").innerHTML=`<h3>${m?"Lo que sigue":"Aquí empieza tu línea"}</h3>
+    <p>Aquí cuentas cómo viviste la relación, a tu ritmo y en el orden que quieras. No tienes que llenar todo hoy: lo que guardes se queda.</p>
+    <ol>${pasos.map(([t,k,d,ir],i)=>`<li class="${k?"ya":""}"><i>${k?"✓":i+1}</i><div><b>${t}${k?` · ${k}`:""}</b><p>${d}</p></div><button class="btn chico${i||k?" linea":""}" data-paso="${ir}">${i?k?"Ver":"Escribir":k?"Anotar otro":"Anotar el primero"}</button></li>`).join("")}</ol>
+    <p class="gu-pie">"Sentir" se llena solo con lo que pongas en tus momentos.${suyos?` Si no sabes por dónde empezar, <button class="lnk" data-paso="suyo">abre la línea de ${el}</button>, toca un punto y luego "Contar cómo lo viví yo".`:""}</p>
+    <p class="gu-pie"><b>${el} puede leer lo que guardes</b>, pero solo tú lo puedes cambiar o borrar.${m?` <button class="lnk" data-paso="ocultar">Ocultar esta guía</button>`:""}</p>`;
+}
+function lnAnotar(){lnForm();$("#lOk").textContent="";$("#lnAgregar").open=true;$("#lnAgregar").scrollIntoView({behavior:"smooth",block:"start"});$("#lTit").focus({preventScroll:true})}
 /* en la vista de los dos solo salen si las puso una persona, para no encimar dos versiones */
 const lnEtapas=()=>(S.lnDe==="dos"&&new Set(lnClase("etapa").map(x=>x.por)).size>1?[]:lnClase("etapa")).sort((a,b)=>a.v.desde.localeCompare(b.v.desde));
 
@@ -2502,7 +2547,7 @@ function dibujarLinea(){
 }
 function pintarMomento(){
   const s=lnMoms(),i=s.findIndex(e=>e.id===S.lnSel),e=s[i];
-  $("#lnDet").innerHTML=!e?`<p class="suave">Todavía no hay momentos aquí.</p>`:`<div class="bt-meta"><span>${esc(fechaLarga(e.v.fecha))}</span><span>${TIPOS_L[e.v.tipo]||""}</span>${S.lnDe==="dos"?`<span class="${e.por==="rafa"?"cR":"cA"}">${NOMBRE[e.por]}</span>`:""}</div><h3>${esc(e.v.titulo)}</h3>${e.v.texto?`<p>${esc(e.v.texto)}</p>`:""}
+  $("#lnDet").innerHTML=!e?"":`<div class="bt-meta"><span>${esc(fechaLarga(e.v.fecha))}</span><span>${TIPOS_L[e.v.tipo]||""}</span>${S.lnDe==="dos"?`<span class="${e.por==="rafa"?"cR":"cA"}">${NOMBRE[e.por]}</span>`:""}</div><h3>${esc(e.v.titulo)}</h3>${e.v.texto?`<p>${esc(e.v.texto)}</p>`:""}
     ${(e.v.senti||[]).length?`<div class="ln-chips">${e.v.senti.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
     <div class="ln-nav"><button class="btn linea chico" data-paso="-1"${i?"":" disabled"}>Anterior</button><span class="suave">${i+1} de ${s.length}</span><button class="btn linea chico" data-paso="1"${i<s.length-1?"":" disabled"}>Siguiente</button></div>
     ${!lnMia(e)?`<div class="ln-nav izq"><button class="btn chico" data-yo>Contar cómo lo viví yo</button></div>`:`<div class="ln-nav izq"><button class="btn chico" data-editar>Editar</button><button class="lnk" data-borrar>Borrar</button></div>`}`;
@@ -2515,29 +2560,34 @@ function lnElegir(id){
 function pintarSenti(){
   const c={};lnMoms().forEach(e=>(e.v.senti||[]).forEach(x=>{x=String(x).trim().toLowerCase();if(x)c[x]=(c[x]||0)+1}));
   const k=Object.keys(c).sort((a,b)=>c[b]-c[a]),mx=c[k[0]]||1;
-  $("#lnBarras").innerHTML=k.length?`<p class="suave">${k.length} sentimientos distintos en ${lnMoms().length} momentos. Toca uno para ver ${lnMio()?"y cambiar ":""}sus momentos.</p>`+k.map(x=>`<div class="ln-bar"><span><button data-s="${esc(x)}" aria-expanded="${S.lnSen===x}">${esc(x)}</button></span><i style="width:${Math.max(4,100*c[x]/mx)}%"></i><em>${c[x]}</em></div>${S.lnSen===x?`<div class="ln-de-que">${lnMoms().filter(m=>(m.v.senti||[]).some(y=>String(y).trim().toLowerCase()===x)).map(m=>`<button class="lnk" data-mom="${esc(m.id)}">${esc(m.v.titulo)}</button>`).join("")}</div>`:""}`).join(""):`<div class="vacio">Todavía no hay nada anotado.</div>`;
+  $("#lnBarras").innerHTML=k.length?`<p class="suave">${k.length} ${k.length===1?"sentimiento":"sentimientos distintos"} en ${lnMoms().length} ${lnMoms().length===1?"momento":"momentos"}. Toca uno para ver ${lnMio()?"y cambiar ":""}sus momentos.</p>`+k.map(x=>`<div class="ln-bar"><span><button data-s="${esc(x)}" aria-expanded="${S.lnSen===x}">${esc(x)}</button></span><i style="width:${Math.max(4,100*c[x]/mx)}%"></i><em>${c[x]}</em></div>${S.lnSen===x?`<div class="ln-de-que">${lnMoms().filter(m=>(m.v.senti||[]).some(y=>String(y).trim().toLowerCase()===x)).map(m=>`<button class="lnk" data-mom="${esc(m.id)}">${esc(m.v.titulo)}</button>`).join("")}</div>`:""}`).join(""):`<div class="vacio">${S.lnDe===otro()?"Todavía no hay nada anotado.":"Esto se llena solo con lo que sentiste en cada momento de tu Bitácora."}</div>`;
 }
 const lnBots=id=>`<span class="ln-bots"><button class="lnk" data-ed="${esc(id)}">Editar</button><button class="px" data-quitar="${esc(id)}" aria-label="Quitar">×</button></span>`;
 const lnCampo=(x,campos)=>`<div class="ln-it" data-id="${esc(x.id)}"><div class="ln-ed">${campos}<div class="ln-nav izq"><button class="btn chico" data-ok>Guardar</button><button class="btn linea chico" data-no>Cancelar</button></div></div></div>`;
 function pintarListas(){
-  const nada=t=>`<div class="vacio">${t}</div>`;
+  const nada=(t,mia)=>`<div class="vacio">${S.lnDe===otro()?t:mia}</div>`;
   $("#lnPedi").innerHTML=lnClase("pedi").map(p=>{
     if(S.lnEd===p.id)return lnCampo(p,`<input type="text" data-f="nombre" maxlength="120" value="${esc(p.v.nombre)}" aria-label="Petición">${(p.v.checks||[]).length?`<button class="lnk" data-deshacer>Quitar la última marca</button>`:""}`);
     const ck=p.v.checks||[],u=ck.slice(-4),pc=u.length?Math.round(100*u.filter(c=>c.estado==="si").length/u.length)+"% sí":"Sin marcas";
     return `<div class="ln-it" data-id="${esc(p.id)}"><div class="ln-fila"><b>${esc(p.v.nombre)}</b>${lnQuien(p)}<span class="suave">${pc}</span>${lnMia(p)?lnBots(p.id):""}</div>
-      <div class="ln-fila"><div class="ln-pts">${ck.slice(-8).map(c=>`<i class="${esc(c.estado)}" title="${esc(c.fecha)}"></i>`).join("")}</div>${lnMia(p)?`<div class="frases"><button class="pill" data-m="si">Sí</button><button class="pill" data-m="medio">A medias</button><button class="pill" data-m="no">No</button></div>`:""}</div></div>`}).join("")||nada("Sin peticiones.");
+      <div class="ln-fila"><div class="ln-pts">${ck.slice(-8).map(c=>`<i class="${esc(c.estado)}" title="${esc(c.fecha)}"></i>`).join("")}</div>${lnMia(p)?`<div class="frases"><button class="pill" data-m="si">Sí</button><button class="pill" data-m="medio">A medias</button><button class="pill" data-m="no">No</button></div>`:""}</div></div>`}).join("")||nada("Sin peticiones.",`Escribe abajo algo que te gustaría que pasara más seguido. Por ejemplo: "Tener un rato juntos sin celular". Después, cada semana marcas si pasó.`);
   $("#lnParte").innerHTML=lnClase("parte").map(y=>S.lnEd===y.id
     ?lnCampo(y,`<input type="text" data-f="titulo" maxlength="200" value="${esc(y.v.titulo)}" aria-label="Título"><textarea data-f="texto" rows="3" maxlength="2000" placeholder="Detalle (opcional)" aria-label="Detalle">${esc(y.v.texto||"")}</textarea>`)
-    :`<div class="ln-it" data-id="${esc(y.id)}"><div class="ln-fila"><b>${esc(y.v.titulo)}</b>${lnQuien(y)}${lnMia(y)?lnBots(y.id):""}</div>${y.v.texto?`<p>${esc(y.v.texto)}</p>`:""}</div>`).join("")||nada("Nada anotado.");
+    :`<div class="ln-it" data-id="${esc(y.id)}"><div class="ln-fila"><b>${esc(y.v.titulo)}</b>${lnQuien(y)}${lnMia(y)?lnBots(y.id):""}</div>${y.v.texto?`<p>${esc(y.v.texto)}</p>`:""}</div>`).join("")||nada("Nada anotado.",`Escribe abajo algo que reconoces de tu lado. Por ejemplo: "Me cierro cuando me enojo". Luego, con Editar, puedes agregar más detalle.`);
   /* los temas para terapia son de los dos y cualquiera los palomea */
   $("#lnTemas").innerHTML=lnClase("terapia",null).map(q=>S.lnEd===q.id
     ?lnCampo(q,`<textarea data-f="texto" rows="2" maxlength="300" aria-label="Tema">${esc(q.v.texto)}</textarea>`)
-    :`<div class="ln-it" data-id="${esc(q.id)}"><div class="ln-fila"><label class="ln-q${q.v.hecho?" ya":""}"><input type="checkbox" data-hecho${q.v.hecho?" checked":""}><span>${esc(q.v.texto)}<small class="${q.por==="rafa"?"cR":"cA"}">${NOMBRE[q.por]||""}</small></span></label>${q.por===S.quien?lnBots(q.id):""}</div></div>`).join("")||nada("Sin temas.");
+    :`<div class="ln-it" data-id="${esc(q.id)}"><div class="ln-fila"><label class="ln-q${q.v.hecho?" ya":""}"><input type="checkbox" data-hecho${q.v.hecho?" checked":""}><span>${esc(q.v.texto)}<small class="${q.por==="rafa"?"cR":"cA"}">${NOMBRE[q.por]||""}</small></span></label>${q.por===S.quien?lnBots(q.id):""}</div></div>`).join("")||`<div class="vacio">Escribe abajo un tema o una pregunta para la sesión. Los ven los dos, y se palomean cuando ya se hablaron.</div>`;
 }
+const NIVELES=["","muy mal","mal","más o menos","bien","muy bien"];
+const lnPonNivel=()=>{const n=+$("#lNivel").value;$("#lNivelTx").textContent=`${NIVELES[Math.round(n)]} (${n} de 5)`};
+const SENTIRES=["alegría","paz","amor","ilusión","ganas","confianza","tristeza","enojo","miedo","ansiedad","culpa","celos","soledad","cansancio","confusión","alivio"];
+const lnLista=()=>[...new Set($("#lSenti").value.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean))];
+function lnPintarSug(){const l=lnLista();$$("#lSug .pill").forEach(b=>{const si=l.includes(b.textContent);b.classList.toggle("on",si);b.setAttribute("aria-pressed",si)})}
 function lnForm(e){
-  S.lnMom=e?e.id:null;S.lnPrev=null;S.lnSucio=false;const v=e?e.v:{fecha:hoyISO(),tipo:"dificil",nivel:3};
+  S.lnMom=e?e.id:null;S.lnPrev=null;S.lnSucio=false;S.lnTipoYa=false;const v=e?e.v:{fecha:hoyISO(),tipo:"dificil",nivel:3};
   $("#lFecha").value=v.fecha;$("#lTit").value=v.titulo||"";$("#lHito").value=v.hito||"";$("#lTexto").value=v.texto||"";$("#lSenti").value=(v.senti||[]).join(", ");
-  $("#lNivel").value=e?lnNivel(v):3;$("#lNivelTx").textContent=$("#lNivel").value+" de 5";lnPonTipo(v.tipo);
+  $("#lNivel").value=e?lnNivel(v):3;lnPonNivel();lnPonTipo(v.tipo);lnPintarSug();$("#lSeguir").classList.toggle("hide",!!e);
   /* el mismo formulario sirve para editar, en el lugar del momento, y para anotar */
   $(e?"#lnEdita":"#lnAgregar").append($("#lnForm"));$("#lnEdita").classList.toggle("hide",!e);$("#lnDet").classList.toggle("hide",!!e);$("#lnAgregar").open=false;dibujarLinea();
 }
@@ -2553,19 +2603,39 @@ function leerRespaldo(tx){
     const m=tx.match(/SEED=(\{.*\});\s*$/m);if(!m)throw 0;R=JSON.parse(m[1]);
     const e=tx.match(/const PH=(\[\[.*\]\]);/);if(e)etapas=JSON.parse(e[1].replace(/'/g,'"')).map(p=>({desde:p[0],nombre:p[2]}));
     const t=tx.match(/const TER='([\d-]+)'/);if(t)cita=t[1];
-  }else R=JSON.parse(tx);
+  }else R=JSON.parse(tx.slice(tx.indexOf("{"),tx.lastIndexOf("}")+1));
   if(Array.isArray(R.linea))return R.linea.filter(x=>x.por===S.quien&&x.v&&x.v.clase).map(x=>({id:x.id,v:x.v}));
-  if(!R.registro)throw 0;
+  if(![R.registro,R.peticiones,R.yo,R.terapia].some(x=>x&&typeof x==="object"))throw 0;
   if(R._info){etapas=(R._info.etapas||[]).map(e=>({desde:e.inicio,nombre:e.nombre}));cita=R._info.proxima_terapia||null}
-  const q=S.quien,de=(o,k,f)=>(Array.isArray(o)?o.map((v,i)=>[v.id||i,v]):Object.entries(o||{})).map(([id,v])=>({id:`${q}-${k}-${id}`,v:f(v)}));
-  return [...de(R.registro,"m",v=>({clase:"momento",orden:v.creado||0,fecha:v.fecha,titulo:v.titulo||"",texto:v.texto||"",tipo:v.tipo,nivel:v.nivel,senti:v.senti||[],hito:v.hito||""})).sort((a,b)=>a.v.fecha.localeCompare(b.v.fecha)),
-    ...de(R.peticiones,"p",v=>({clase:"pedi",orden:v.orden,nombre:v.nombre,checks:v.checks||[]})),
-    ...de(R.yo,"y",v=>({clase:"parte",orden:v.orden,titulo:v.titulo,texto:v.texto||""})),
-    ...de(R.terapia,"t",v=>({clase:"terapia",orden:v.orden,texto:v.texto,hecho:!!v.hecho})),
+  const q=S.quien,de=(o,k,f)=>(Array.isArray(o)?o.filter(v=>v&&typeof v==="object").map(v=>[v.id||lnHuella(v),v]):Object.entries(o||{})).map(([id,v])=>({id:`${q}-${k}-${id}`,v:f(v)}));
+  return [...de(R.registro,"m",v=>({clase:"momento",orden:v.creado||0,fecha:String(v.fecha||""),titulo:v.titulo||"Sin título",texto:v.texto||"",tipo:v.tipo in TIPOS_L?v.tipo:"dificil",nivel:lnNivel(v),senti:[].concat(v.senti||[]).map(String),hito:v.hito||""})).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.v.fecha)&&!isNaN(new Date(x.v.fecha))).sort((a,b)=>a.v.fecha.localeCompare(b.v.fecha)),
+    ...de(R.peticiones,"p",v=>({clase:"pedi",orden:v.orden||0,nombre:v.nombre||"",checks:v.checks||[]})),
+    ...de(R.yo,"y",v=>({clase:"parte",orden:v.orden||0,titulo:v.titulo||"",texto:v.texto||""})),
+    ...de(R.terapia,"t",v=>({clase:"terapia",orden:v.orden||0,texto:v.texto||"",hecho:!!v.hecho})),
     ...etapas.map((v,i)=>({id:`${q}-e-${i}`,v:{clase:"etapa",...v}})),...(cita?[{id:"cita",v:{clase:"cita",fecha:cita}}]:[])];
 }
 const CLASES_L={momento:"Momentos",pedi:"Lo que pidió",parte:"Su parte",terapia:"Para terapia",etapa:"Etapas",cita:"Próxima terapia",cancion:"Canciones",playlist:"Playlist"};
 const lnTitulo=v=>v.titulo||v.nombre||v.texto||fechaLarga(v.fecha);
+/* instrucciones para quien prefiera contarlo platicando; el resultado entra por la misma revisión */
+const lnInstrucciones=()=>`Ayúdame a escribir mi bitácora de una relación de pareja. Hazme una pregunta a la vez, con calma y sin juzgar, y usa mis palabras. No inventes nada ni completes lo que no te diga. Si no me acuerdo de una fecha, pídeme una aproximada.
+
+Pregúntame por:
+1. Los momentos importantes, bonitos y difíciles, desde que nos conocimos: qué pasó, cuándo y cómo me sentí del 1 (muy mal) al 5 (muy bien).
+2. Lo que me gustaría que pasara más seguido.
+3. Lo que reconozco de mi parte.
+4. Los temas o preguntas que quiero llevar a terapia.
+
+${NOMBRE[otro()]} va a poder leer lo que suba. Antes de terminar, enséñame todo y pregúntame si quiero quitar o cambiar algo.
+
+Al final dame solo un bloque JSON, con este formato exacto:
+{
+ "registro": [{"fecha": "AAAA-MM-DD", "titulo": "corto", "texto": "lo que pasó", "tipo": "bonito, dificil, acuerdo o terapia", "nivel": 3.5, "senti": ["alegría", "miedo"], "hito": "máximo 24 letras, solo en los más importantes"}],
+ "peticiones": [{"nombre": "lo que pido"}],
+ "yo": [{"titulo": "mi parte", "texto": "detalle opcional"}],
+ "terapia": [{"texto": "tema o pregunta"}]
+}`;
+/* sin id propio se usa uno sacado del contenido, para que dos archivos distintos no se confundan */
+const lnHuella=v=>{let h=5381;for(const c of JSON.stringify([v.fecha,v.titulo,v.nombre,v.texto]))h=(h*33^c.codePointAt(0))>>>0;return "x"+h.toString(36)};
 let lnCarga=[];
 function abrirCarga(l){
   const hay=new Set(S.lnRaw.map(x=>x.id));lnCarga=l.filter(x=>!hay.has(x.id));
@@ -2579,22 +2649,35 @@ function lnCuenta(){const n=$$("#lnCargaLista input[value]:checked").length;$("#
 
 function lineaEvents(){
   $("#lnDe").innerHTML=["dos","andrea","rafa"].map(q=>`<button class="pill" data-q="${q}">${NOMBRE[q]||"Los dos"}</button>`).join("");
-  $("#lnDe").onclick=e=>{const b=e.target.closest("[data-q]");if(b){S.lnDe=b.dataset.q;S.lnSel=null;S.lnEd=null;lnForm();pintarLinea()}};
+  $("#lnDe").onclick=e=>{const b=e.target.closest("[data-q]");if(b){S.lnFija=true;S.lnDe=b.dataset.q;S.lnSel=null;S.lnEd=null;lnForm();pintarLinea()}};
   $("#lTipos").innerHTML=Object.entries(TIPOS_L).map(([k,n])=>`<button type="button" class="pill" data-t="${k}"><i style="background:var(--t-${k})"></i>${n}</button>`).join("");
-  $("#lTipos").onclick=e=>{const b=e.target.closest("[data-t]");if(b){lnPonTipo(b.dataset.t);lnVer()}};
-  $("#lNivel").oninput=()=>{$("#lNivelTx").textContent=$("#lNivel").value+" de 5";lnVer()};
+  $("#lTipos").onclick=e=>{const b=e.target.closest("[data-t]");if(b){S.lnTipoYa=true;lnPonTipo(b.dataset.t);lnVer()}};
+  $("#lNivel").oninput=()=>{lnPonNivel();
+    /* mientras no se elija a mano, el tipo sigue al nivel */
+    if(!S.lnMom&&!S.lnTipoYa){const n=+$("#lNivel").value;lnPonTipo(n>=3?"bonito":"dificil")}
+    lnVer()};
   $("#lnForm").addEventListener("input",()=>S.lnSucio=true);
   $("#lnBtEd").onclick=lnEditarSel;
-  $("#lnBtAdd").onclick=()=>{if(S.lnMom){if(S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;lnForm()}$("#lnAgregar").open=true;$("#lnAgregar").scrollIntoView({behavior:"smooth",block:"nearest"});$("#lTit").focus({preventScroll:true})};
+  $("#lnBtAdd").onclick=()=>{if(S.lnMom){if(S.lnSucio&&!confirm("Hay cambios sin guardar. ¿Dejarlos?"))return;}lnAnotar()};
   $("#lnBarras").onclick=e=>{const b=e.target.closest("[data-s]"),m=e.target.closest("[data-mom]");
     if(b){S.lnSen=S.lnSen===b.dataset.s?null:b.dataset.s;pintarSenti()}
     if(m){S.lnSel=m.dataset.mom;showPanel("bitacora");lnForm();pintarMomento();if(lnMia(S.ln.find(x=>x.id===S.lnSel)))lnEditarSel();else $("#lnDet").scrollIntoView({block:"nearest"})}};
   lnForm();
   $("#lnForm").onsubmit=async e=>{e.preventDefault();const titulo=$("#lTit").value.trim(),fecha=$("#lFecha").value;if(!titulo||!fecha)return;
     const viejo=S.ln.find(x=>x.id===S.lnMom),v={clase:"momento",orden:viejo?viejo.v.orden:Date.now(),fecha,titulo,texto:$("#lTexto").value.trim(),tipo:S.lnTipo,nivel:+$("#lNivel").value,hito:$("#lHito").value.trim(),
-      senti:[...new Set($("#lSenti").value.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean))]};
-    const id=viejo?viejo.id:S.quien+"-"+Date.now().toString(36);S.lnSel=id;await lnGuardar(id,v,viejo);lnForm()};
+      senti:lnLista()};
+    const id=viejo?viejo.id:S.quien+"-"+Date.now().toString(36);S.lnSel=id;const otroMas=e.submitter&&e.submitter.value==="otro";await lnGuardar(id,v,viejo);
+    if(otroMas){lnAnotar();$("#lFecha").value=fecha;$("#lOk").textContent=`"${titulo}" ya quedó en tu línea.`}else lnForm()};
   $("#lCancelar").onclick=()=>lnForm();
+  $("#lSug").innerHTML=SENTIRES.map(x=>`<button type="button" class="pill">${x}</button>`).join("");
+  $("#lSug").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;const l=lnLista(),x=b.textContent;$("#lSenti").value=(l.includes(x)?l.filter(y=>y!==x):[...l,x]).join(", ");S.lnSucio=true;lnPintarSug()};
+  $("#lSenti").addEventListener("input",lnPintarSug);
+  const aMia=()=>{S.lnFija=true;S.lnDe=S.quien;S.lnSel=null;lnForm();pintarLinea();scrollTo({top:0})};
+  $("#lnAvisoBt").onclick=aMia;
+  $("#lnGuia").onclick=e=>{const b=e.target.closest("[data-paso]"),p=b&&b.dataset.paso;if(!p)return;
+    if(p==="anotar")lnAnotar();else if(p==="ocultar"){localStorage.setItem(guiaK(),"1");pintarGuia()}
+    else if(p==="suyo"){S.lnFija=true;S.lnDe=otro();S.lnSel=null;pintarLinea();$("#lnMarcoH").scrollIntoView({behavior:"smooth",block:"start"})}
+    else showPanel(p)};
   const punto=e=>{const p=e.target.closest(".ln-p");if(p)lnElegir(p.dataset.id);return p};
   $("#lnSvg").addEventListener("click",punto);
   $("#lnSvg").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&punto(e))e.preventDefault()});
@@ -2622,6 +2705,8 @@ function lineaEvents(){
   $("#lnEtapas").addEventListener("click",e=>{if(!e.target.matches("[data-quitar]"))return;const x=S.ln.find(y=>y.id===e.target.closest(".ln-et").dataset.id);if(x&&confirm(`¿Quitar la etapa "${x.v.nombre}"?`)){e.target.blur();refB.linea.doc(x.id).delete()}});
   $("#lnEtAdd").onclick=()=>lnNuevo({clase:"etapa",desde:hoyISO(),nombre:"Etapa nueva"});
   $("#lnCita").onchange=e=>lnGuardar("cita",{clase:"cita",fecha:e.target.value},S.ln.find(x=>x.id==="cita"));
+  $("#lnPide").onclick=async()=>{const t=lnInstrucciones(),b=$("#lnPide");try{await navigator.clipboard.writeText(t);b.textContent="Copiadas"}catch(x){$("#lnPega").value=t;$("#lnPega").select();b.textContent="Cópialas de abajo"}setTimeout(()=>b.textContent="Copiar instrucciones",3000)};
+  $("#lnPegaBt").onclick=()=>{$("#lnErr").textContent="";const t=$("#lnPega").value;if(!t.trim())return;try{abrirCarga(leerRespaldo(t))}catch(x){$("#lnErr").textContent="No se entiende ese texto. Tiene que venir el bloque completo, desde { hasta }."}};
   $("#lnCargar").onclick=()=>$("#lnArchivo").click();
   $("#lnArchivo").onchange=async e=>{const f=e.target.files[0];e.target.value="";$("#lnErr").textContent="";if(!f)return;
     try{abrirCarga(leerRespaldo(await f.text()))}catch(x){$("#lnErr").textContent="Ese archivo no es un respaldo de la bitácora."}};
