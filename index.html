@@ -712,7 +712,6 @@ details.hoja[open]{padding-bottom:22px}
       <button class="tab" aria-label="Pedir" title="Pedir" data-p="pedir"><svg class="svgi"><use href="#i-lista"/></svg><span class="tx">Pedir</span></button>
       <button class="tab" aria-label="Su parte" title="Su parte" data-p="suparte"><svg class="svgi"><use href="#i-hoja"/></svg><span class="tx">Su parte</span></button>
       <button class="tab" aria-label="Terapia" title="Terapia" data-p="terapia"><svg class="svgi"><use href="#i-planta"/></svg><span class="tx">Terapia</span></button>
-      <button class="tab" aria-label="Gastos compartidos" title="Gastos compartidos" data-p="compartidos"><svg class="svgi"><use href="#i-monedas"/></svg><span class="tx">Gastos compartidos</span></button>
     </nav>
     <div class="pie">
       <div class="fila estado pres" id="presPie"></div>
@@ -740,11 +739,6 @@ details.hoja[open]{padding-bottom:22px}
     </div>
 
     <div class="bloque">
-      <h3>Las cuentas</h3>
-      <div id="cuentaIni"></div>
-    </div>
-
-    <div class="bloque">
       <h3>La información</h3>
       <p class="suave" style="max-width:620px;margin-bottom:18px">Cada quien puede bajar todo lo compartido: bitácora, diario, chat, cartitas, cuentas, depas y listas. El archivo sale sin cifrar, así que conviene guardarlo en un lugar seguro.</p>
       <div class="ini-cta" style="margin-top:0"><button class="btn" id="bjLeer">Bajar para leer</button><button class="btn linea" id="bjJson">Bajar respaldo</button></div>
@@ -753,7 +747,9 @@ details.hoja[open]{padding-bottom:22px}
     <details class="bloque" id="guardado">
       <summary><h3>Guardado</h3></summary>
       <p class="suave">Apartados que ya no están en el menú. Todo lo que tenían sigue aquí.</p>
-      <div class="frases" id="guardadoBtns"><button class="pill" data-ir="mapa">Mapa</button><button class="pill" data-ir="gastos">Gastos</button><button class="pill" data-ir="depas">Depas</button><button class="pill" data-ir="pendientes">Por decidir</button><button class="pill" data-ir="casa">La casa</button><button class="pill" data-ir="cartas">Nosotros</button><button class="pill" data-ir="calendario">Calendario</button></div>
+      <div class="frases" id="guardadoBtns"><button class="pill" data-ir="mapa">Mapa</button><button class="pill" data-ir="gastos">Gastos</button><button class="pill" data-ir="depas">Depas</button><button class="pill" data-ir="pendientes">Por decidir</button><button class="pill" data-ir="casa">La casa</button><button class="pill" data-ir="cartas">Nosotros</button><button class="pill" data-ir="calendario">Calendario</button><button class="pill" data-ir="compartidos">Gastos compartidos</button></div>
+      <h4>Las cuentas</h4>
+      <div id="cuentaIni"></div>
       <h4>Resumen de los depas</h4>
       <div class="ahora" id="ahora"></div>
       <h4>La lista</h4>
