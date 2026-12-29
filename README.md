@@ -1,4 +1,4 @@
-# Nuestra casa
+# Lo que construimos
 
 Página para que Andrea y Rafa planeen su depa (búsqueda febrero–mayo 2027): mapa de trabajos, calculadora de gastos proporcional, depas candidatos con votos y comentarios, y una lista de cosas por decidir.
 

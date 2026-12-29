@@ -1,4 +1,4 @@
-/* Nuestra casa: solo sirve para enseñar avisos en el celular y abrir la página al tocarlos */
+/* Lo que construimos: solo sirve para enseñar avisos en el celular y abrir la página al tocarlos */
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("notificationclick",e=>{
