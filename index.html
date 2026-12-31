@@ -710,6 +710,7 @@ details.hoja[open]{padding-bottom:22px}
       <label class="chk"><input type="checkbox" id="fRec"> Recordarla en este aparato</label>
       <button class="btn" id="fBtn">Entrar</button>
       <div class="err" id="fErr"></div>
+      <p class="suave" id="fOlv" style="font-size:15px;margin-top:14px">¿Nadie se acuerda? En un aparato donde la página abra sin pedirla, se puede quitar en Inicio, en "La información".</p>
       <div class="alt"><button class="lnk" id="fOut">Salir</button></div>
     </div>
     <div id="denyBox" class="hide"><div class="err" id="denyErr" style="margin-bottom:14px"></div><button class="btn linea" id="btnOut2">Salir</button></div>
@@ -759,6 +760,7 @@ details.hoja[open]{padding-bottom:22px}
       <h3>La información</h3>
       <p class="suave" style="max-width:620px;margin-bottom:18px">Cada quien puede bajar todo lo compartido: bitácora, diario, chat, cartitas, cuentas, depas y listas. El archivo sale sin cifrar, así que conviene guardarlo en un lugar seguro.</p>
       <div class="ini-cta" style="margin-top:0"><button class="btn" id="bjLeer">Bajar para leer</button><button class="btn linea" id="bjJson">Bajar respaldo</button></div>
+      <p class="suave" id="frTx" style="max-width:620px;margin:30px 0 14px"></p><button class="btn linea" id="frBt">Quitar la frase secreta</button>
     </div>
 
     <details class="bloque" id="guardado">
@@ -1375,7 +1377,7 @@ function listen(){
 
 /* ---------- Pestañas ---------- */
 /* estos apartados comparten panel: cada uno enseña su parte de la bitácora */
-const PARTES={bitacora:["linea","Bitácora","Los dos leen todo y cada quien edita lo suyo. Se guarda cifrado con su frase."],
+const PARTES={bitacora:["linea","Bitácora","Los dos leen todo y cada quien edita lo suyo."],
   sentir:["senti","Sentir","Los sentimientos que más se repiten."],pedir:["pedi","Pedir","Una marca por semana. Los puntos son las últimas ocho."],
   suparte:["parte","Su parte","Con honestidad y sin castigarse."],terapia:["temas","Terapia","Temas y preguntas de los dos."],
   compartidos:["cuentas","Gastos compartidos","Lo que ha pagado cada quien y cómo van las cuentas."]};
@@ -1500,14 +1502,39 @@ async function descifrar(d,k=LLAVE){
 const llaveLS=()=>"casa-llave-"+S.uid;
 async function llaveGuardada(){
   if(LLAVE||!S.config.cifra)return;
-  try{const j=sessionStorage.getItem(llaveLS())||localStorage.getItem(llaveLS());if(!j)return;
-    const k=await crypto.subtle.importKey("jwk",JSON.parse(j),{name:"AES-GCM"},true,["encrypt","decrypt"]);
-    if(await descifrar(S.config.cifra.check,k)==="nuestra-casa")LLAVE=k}catch(e){}
+  let j=null;try{j=sessionStorage.getItem(llaveLS())||localStorage.getItem(llaveLS())}catch(e){}
+  LLAVE=await probarLlave(j)||await probarLlave(S.config.cifra.llave);
+}
+async function probarLlave(j){
+  if(!j)return null;
+  try{const k=await crypto.subtle.importKey("jwk",JSON.parse(j),{name:"AES-GCM"},true,["encrypt","decrypt"]);
+    return await descifrar(S.config.cifra.check,k)==="nuestra-casa"?k:null}catch(e){return null}
+}
+/* Quitar la frase: la llave se guarda en la nube, donde solo la leen las dos cuentas con permiso.
+   Los datos no se tocan; siguen cifrados con la misma llave, pero para abrir basta el correo y la contraseña. */
+async function sinFrase(){
+  if(!LLAVE||!S.config.cifra||S.config.cifra.llave)return;
+  if(!confirm(`¿Quitar la frase secreta?\n\nPara entrar bastará el correo y la contraseña de cada quien, en todos los aparatos. Quien entre a una de las dos cuentas podrá leer todo: bitácora, chat, diario, cartitas y sueldos.\n\nNo se borra nada.`))return;
+  const t=$("#frTx");
+  try{
+    if(await descifrar(S.config.cifra.check)!=="nuestra-casa")throw Error("la llave de este aparato no coincide");
+    const cifra={...S.config.cifra,llave:JSON.stringify(await crypto.subtle.exportKey("jwk",LLAVE))};
+    await ref.config.set({cifra},{merge:true});
+    /* se comprueba con lo que quedó en la nube */
+    const d=(await ref.config.get({source:"server"})).data();
+    if(!d||!d.cifra||!await probarLlave(d.cifra.llave))throw Error("no se guardó bien, intenta otra vez");
+    S.config.cifra=d.cifra;pintarFrase();
+  }catch(e){t.textContent="No se pudo quitar: "+e.message+". La frase sigue igual."}
+}
+function pintarFrase(){
+  const ya=!!(S.config.cifra&&S.config.cifra.llave);
+  $("#frBt").classList.toggle("hide",ya||!LLAVE);$("#llaveOlvidar").classList.toggle("hide",ya||!LLAVE);
+  $("#frTx").textContent=ya?"Ya no se pide la frase secreta. Se entra solo con correo y contraseña.":"La página pide una frase secreta además de la contraseña. Se puede quitar desde aquí, sin perder nada.";
 }
 function pintarLlave(){
   const nec=S.nSeg!=="cartitas",nueva=!S.config.cifra;
   $("#llave").classList.toggle("hide",!nec||!!LLAVE);
-  $("#llaveOlvidar").classList.toggle("hide",!LLAVE);
+  pintarFrase();
   $("#llave2").classList.toggle("hide",!nueva);
   $("#llaveTit").textContent=nueva?"Elijan una frase secreta":"Frase secreta";
   $("#llaveTx").textContent=nueva?"Solo ustedes dos la saben. El chat y el diario se guardan cifrados con ella: si se olvida, no se pueden recuperar.":"La misma que eligieron juntos.";
@@ -1534,7 +1561,7 @@ function pedirFrase(){return new Promise(res=>{
   const nueva=!S.config.cifra;
   $("#fTit").textContent=nueva?"Elijan una frase secreta":"Frase secreta";
   $("#fTx").textContent=nueva?"Solo ustedes dos la saben. Abre la página y cifra los sueldos, el chat y el diario. Si se olvida, no se puede recuperar.":"La misma que eligieron juntos.";
-  $("#f2l").classList.toggle("hide",!nueva);$("#fBtn").textContent=nueva?"Guardar y entrar":"Entrar";
+  $("#f2l").classList.toggle("hide",!nueva);$("#fOlv").classList.toggle("hide",nueva);$("#fBtn").textContent=nueva?"Guardar y entrar":"Entrar";
   const ir=async()=>{$("#fErr").textContent="";$("#fBtn").disabled=true;
     const e=await abrirConFrase($("#f1").value,$("#f2").value,$("#fRec").checked);$("#fBtn").disabled=false;
     if(e)return $("#fErr").textContent=e;$("#f1").value=$("#f2").value="";res()};
@@ -2843,6 +2870,7 @@ function paginaParaLeer(D){
 }
 function bajar(nombre,tipo,texto){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function bajarEvents(){
+  $("#frBt").onclick=sinFrase;pintarFrase();
   $("#bjLeer").onclick=async()=>bajar(`lo-que-construimos-${hoyISO()}.html`,"text/html",paginaParaLeer(await juntarTodo()));
   $("#bjJson").onclick=async()=>bajar(`lo-que-construimos-${hoyISO()}.json`,"application/json",JSON.stringify(await juntarTodo(),null,1));
 }
