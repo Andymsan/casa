@@ -710,7 +710,7 @@ details.hoja[open]{padding-bottom:22px}
       <label class="chk"><input type="checkbox" id="fRec"> Recordarla en este aparato</label>
       <button class="btn" id="fBtn">Entrar</button>
       <div class="err" id="fErr"></div>
-      <p class="suave" id="fOlv" style="font-size:15px;margin-top:14px">¿Nadie se acuerda? En un aparato donde la página abra sin pedirla, se puede quitar en Inicio, en "La información".</p>
+      <p class="suave" id="fOlv" style="font-size:15px;margin-top:14px">¿Nadie se acuerda? En un aparato donde la página abra sin pedirla, se puede cambiar en Inicio, en "La información".</p>
       <div class="alt"><button class="lnk" id="fOut">Salir</button></div>
     </div>
     <div id="denyBox" class="hide"><div class="err" id="denyErr" style="margin-bottom:14px"></div><button class="btn linea" id="btnOut2">Salir</button></div>
@@ -760,7 +760,12 @@ details.hoja[open]{padding-bottom:22px}
       <h3>La información</h3>
       <p class="suave" style="max-width:620px;margin-bottom:18px">Cada quien puede bajar todo lo compartido: bitácora, diario, chat, cartitas, cuentas, depas y listas. El archivo sale sin cifrar, así que conviene guardarlo en un lugar seguro.</p>
       <div class="ini-cta" style="margin-top:0"><button class="btn" id="bjLeer">Bajar para leer</button><button class="btn linea" id="bjJson">Bajar respaldo</button></div>
-      <p class="suave" id="frTx" style="max-width:620px;margin:30px 0 14px"></p><button class="btn linea" id="frBt">Quitar la frase secreta</button>
+      <p class="suave" id="frTx" style="max-width:620px;margin:30px 0 14px"></p><div class="ini-cta" style="margin-top:0"><button class="btn linea" id="frCam">Cambiar la frase</button><button class="btn linea" id="frBt">Quitar la frase secreta</button></div>
+      <form id="frForm" class="hide" style="max-width:420px;margin-top:18px">
+        <label class="f"><span>Frase nueva</span><input type="text" id="frNueva" minlength="8" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+        <p class="suave" style="font-size:15px;margin:0 0 14px">Al menos 8 caracteres; cuentan mayúsculas, acentos y espacios. Se ve al escribirla para poder anotarla en un lugar seguro.</p>
+        <div class="ini-cta" style="margin-top:0"><button class="btn" id="frOk">Guardar frase</button><button class="lnk" type="button" id="frNo">Cancelar</button></div>
+      </form><p class="err" id="frErr" role="status"></p>
     </div>
 
     <details class="bloque" id="guardado">
@@ -1526,10 +1531,32 @@ async function sinFrase(){
     S.config.cifra=d.cifra;pintarFrase();
   }catch(e){t.textContent="No se pudo quitar: "+e.message+". La frase sigue igual."}
 }
+/* Cambiar la frase: la llave de los datos es la misma y se guarda en la nube cifrada con la frase nueva.
+   Así nada se vuelve a cifrar y nada se puede perder a medio camino. */
+async function abrirSobre(c,f){
+  const v=c.sobre&&await descifrar(c.sobre,await derivar(f,c.sobre.salt));return v?probarLlave(v.llave):null;
+}
+async function cambiarFrase(f){
+  if(!LLAVE||!S.config.cifra)return "Primero hay que abrir la página.";
+  if(f.length<8)return "Que tenga al menos 8 caracteres.";
+  try{
+    if(await descifrar(S.config.cifra.check)!=="nuestra-casa")throw Error("la llave de este aparato no coincide");
+    const salt=b64(crypto.getRandomValues(new Uint8Array(16))),llave=JSON.stringify(await crypto.subtle.exportKey("jwk",LLAVE));
+    const c={...S.config.cifra,sobre:{salt,...await cifrar({llave},await derivar(f,salt))}};
+    /* se prueba antes de guardar y otra vez con lo que quedó en la nube */
+    if(!await abrirSobre(c,f))throw Error("no se pudo preparar");
+    await ref.config.set({cifra:{...c,llave:null}},{merge:true});
+    const d=(await ref.config.get({source:"server"})).data();
+    if(!d||!d.cifra||!await abrirSobre(d.cifra,f))throw Error("no se pudo comprobar, intenta otra vez antes de cerrar la página");
+    S.config.cifra=d.cifra;try{sessionStorage.setItem(llaveLS(),llave)}catch(e){}
+    pintarFrase();return "";
+  }catch(e){return "No se pudo cambiar: "+e.message+"."}
+}
 function pintarFrase(){
   const ya=!!(S.config.cifra&&S.config.cifra.llave);
   $("#frBt").classList.toggle("hide",ya||!LLAVE);$("#llaveOlvidar").classList.toggle("hide",ya||!LLAVE);
-  $("#frTx").textContent=ya?"Ya no se pide la frase secreta. Se entra solo con correo y contraseña.":"La página pide una frase secreta además de la contraseña. Se puede quitar desde aquí, sin perder nada.";
+  $("#frCam").classList.toggle("hide",!LLAVE);$("#frCam").textContent=ya?"Poner una frase":"Cambiar la frase";
+  $("#frTx").textContent=ya?"Ya no se pide la frase secreta. Se entra solo con correo y contraseña.":"La página pide una frase secreta además de la contraseña. Aquí se puede cambiar o quitar sin perder nada, aunque nadie recuerde la anterior.";
 }
 function pintarLlave(){
   const nec=S.nSeg!=="cartitas",nueva=!S.config.cifra;
@@ -1549,6 +1576,7 @@ async function abrirConFrase(f,f2,recordar){
   if(!c){if(f!==f2)return "Las dos no son iguales.";
     const salt=b64(crypto.getRandomValues(new Uint8Array(16)));k=await derivar(f,salt);
     c={salt,check:await cifrar("nuestra-casa",k)};await ref.config.set({cifra:c},{merge:true});S.config.cifra=c}
+  else if(c.sobre){k=await abrirSobre(c,f);if(!k)return "Esa no es la frase."}
   else{k=await derivar(f,c.salt);if(await descifrar(c.check,k)!=="nuestra-casa")return "Esa no es la frase."}
   LLAVE=k;plano.clear();
   const j=JSON.stringify(await crypto.subtle.exportKey("jwk",k));
@@ -2871,6 +2899,10 @@ function paginaParaLeer(D){
 function bajar(nombre,tipo,texto){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function bajarEvents(){
   $("#frBt").onclick=sinFrase;pintarFrase();
+  const frVer=si=>{$("#frForm").classList.toggle("hide",!si);$("#frNueva").value="";$("#frErr").textContent="";if(si)$("#frNueva").focus()};
+  $("#frCam").onclick=()=>frVer(true);$("#frNo").onclick=()=>frVer(false);
+  $("#frForm").onsubmit=async e=>{e.preventDefault();$("#frOk").disabled=true;const x=await cambiarFrase($("#frNueva").value);$("#frOk").disabled=false;
+    if(x)return $("#frErr").textContent=x;frVer(false);$("#frTx").textContent="Listo, la frase nueva ya funciona para los dos. La anterior ya no abre la página."};
   $("#bjLeer").onclick=async()=>bajar(`lo-que-construimos-${hoyISO()}.html`,"text/html",paginaParaLeer(await juntarTodo()));
   $("#bjJson").onclick=async()=>bajar(`lo-que-construimos-${hoyISO()}.json`,"application/json",JSON.stringify(await juntarTodo(),null,1));
 }
